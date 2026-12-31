@@ -752,10 +752,11 @@ a.pill{text-decoration:none;color:var(--ink)}
 .corr-skip{padding:12px 26px;border-radius:999px;border:1.5px solid var(--gold);background:rgba(10,10,10,.88);color:var(--gold-3);font-weight:700;font-size:.98rem;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.6)}
 .corr-skip:hover{background:#1c1808}
 .corr-hint{font-size:.86rem;color:var(--muted);text-shadow:0 2px 10px rgba(0,0,0,.95)}
-.gx-corridor.walking .corr-world{animation:corrWalk 2.65s cubic-bezier(.42,.06,.3,1) both}
+.gx-corridor.walking .corr-world{animation:corrWalk 2.65s cubic-bezier(.45,.02,.35,1) both}
 .gx-corridor.walking .corr-name-wrap{animation:corrName 2.65s ease both}
 .gx-corridor.walking .corr-caption{animation:corrCaption .6s ease .25s both}
-@keyframes corrWalk{0%{transform:translateZ(0) translateY(0)}24%{transform:translateZ(150px) translateY(6px)}48%{transform:translateZ(320px) translateY(0)}72%{transform:translateZ(470px) translateY(6px)}100%{transform:translateZ(620px) translateY(0)}}
+/* one steady glide forward at a constant eye height — no head-bob */
+@keyframes corrWalk{0%{transform:translateZ(0)}100%{transform:translateZ(620px)}}
 @keyframes corrName{0%,16%{opacity:0;transform:translateY(12px) scale(.96)}38%,86%{opacity:1;transform:none}100%{opacity:.25;transform:scale(1.03)}}
 @keyframes corrCaption{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .gx-arrive{animation:gxArrive .55s ease both}
@@ -4545,36 +4546,140 @@ a.pill{text-decoration:none;color:var(--ink)}
       var spr=new THREE.Sprite(new THREE.SpriteMaterial({map:glow,transparent:true,opacity:0.6,depthWrite:false}));
       spr.scale.set(1.35,1.35,1);spr.position.set(0,0.28,0.43);g.add(spr);
     }
-    /* gold ring chandeliers with candle flames — one per room + entrance */
+    /* GOLD AND CRYSTAL CHANDELIERS — one in the center of each
+       room (and a smaller one in the entrance hall): three tiered
+       gold rings on curved arms, candle flames on every tier,
+       strands of crystal beads swagged between the rings and
+       crystal drops hanging below them, a crystal finial, a chain
+       of gold links up to a ceiling canopy, and a warm point light
+       at its heart. The whole fixture hangs high — lowest crystal
+       about 2.9m, well above eye height and above every sightline
+       to the paintings, the rose series and the gold lettering —
+       and casts no shadow, so it never blocks or darkens a frame,
+       a close-up or the walk camera passing underneath. */
+    var crystalMat=new THREE.MeshStandardMaterial({color:0xfff6e0,
+      emissive:0xffd9a0,emissiveIntensity:0.38,metalness:0.1,roughness:0.06,
+      envMapIntensity:2.4,transparent:true,opacity:0.82,flatShading:true});
+    var candleMat=new THREE.MeshStandardMaterial({color:0xf7ecd2,roughness:0.55});
+    var flameMat=new THREE.MeshStandardMaterial({color:0xfff3d0,
+      emissive:0xffc26e,emissiveIntensity:3.4,roughness:0.4});
     function chandelier(x,y,z,ceilY,radius){
       var g=new THREE.Group();g.position.set(x,y,z);scene.add(g);
-      var chain=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,ceilY-y,8),bronze);
-      chain.position.y=(ceilY-y)/2;g.add(chain);
-      var stem=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.045,0.5,12),gold);
-      stem.position.y=0.1;g.add(stem);
-      var finial=new THREE.Mesh(new THREE.SphereGeometry(0.09,16,12),goldBright);
-      finial.position.y=-0.2;g.add(finial);
-      [radius,radius*0.62].forEach(function(r,ring){
-        var torus=new THREE.Mesh(new THREE.TorusGeometry(r,0.032,12,48),gold);
-        torus.rotation.x=Math.PI/2;torus.position.y=ring*0.34;torus.castShadow=true;g.add(torus);
-        var n=ring?5:7;
-        for(var i=0;i<n;i++){
-          var a=i/n*Math.PI*2,cx=Math.cos(a)*r,cz=Math.sin(a)*r;
-          var candle=new THREE.Mesh(new THREE.CylinderGeometry(0.019,0.019,0.15,10),
-            new THREE.MeshStandardMaterial({color:0xf7ecd2,roughness:0.55}));
-          candle.position.set(cx,ring*0.34+0.14,cz);g.add(candle);
-          var flame=new THREE.Mesh(new THREE.SphereGeometry(0.032,12,10),
-            new THREE.MeshStandardMaterial({color:0xfff3d0,emissive:0xffc26e,emissiveIntensity:3.4,roughness:0.4}));
-          flame.scale.set(0.78,1.5,0.78);flame.position.set(cx,ring*0.34+0.27,cz);g.add(flame);
+      var u=radius/1.12; // fixture scale: 1 in the rooms, smaller at the doors
+      var tiers=[{r:radius,dy:0,n:10},{r:radius*0.74,dy:0.34*u,n:8},
+                 {r:radius*0.48,dy:0.64*u,n:6}];
+      var topY=tiers[2].dy+0.34*u; // top of the stem, where the chain begins
+      // ceiling canopy + rosette, and a chain of alternating gold links
+      var canopy=new THREE.Mesh(
+        new THREE.CylinderGeometry(0.07*u,0.19*u,0.13*u,24),gold);
+      canopy.position.y=ceilY-y-0.065*u;g.add(canopy);
+      var rosette=new THREE.Mesh(new THREE.TorusGeometry(0.2*u,0.022*u,10,36),goldBright);
+      rosette.rotation.x=Math.PI/2;rosette.position.y=ceilY-y-0.02*u;g.add(rosette);
+      /* Repeated parts (chain links, arms, cups, candles, flames,
+         crystals) are instanced — a handful of draw calls per
+         fixture, so the walk stays smooth on every phone. */
+      function instanced(geo,mat,list){
+        var im=new THREE.InstancedMesh(geo,mat,list.length);
+        var m4=new THREE.Matrix4(),pv=new THREE.Vector3(),sv=new THREE.Vector3(),
+            eu=new THREE.Euler(),qt=new THREE.Quaternion();
+        list.forEach(function(it,idx){
+          pv.set(it[0],it[1],it[2]);
+          eu.set(0,it[3]||0,0);qt.setFromEuler(eu);
+          sv.set(it[4]===undefined?1:it[4],it[5]===undefined?1:it[5],
+                 it[6]===undefined?1:it[6]);
+          m4.compose(pv,qt,sv);im.setMatrixAt(idx,m4);
+        });
+        im.instanceMatrix.needsUpdate=true;g.add(im);return im;
+      }
+      var chainTop=ceilY-y-0.12*u,links=Math.max(3,Math.round((chainTop-topY)/(0.055*u)));
+      var linkList=[];
+      for(var li=0;li<links;li++)
+        linkList.push([0,topY+(li+0.5)*(chainTop-topY)/links,0,
+                       li%2?Math.PI/2:0,1,1.45,1]);
+      instanced(new THREE.TorusGeometry(0.034*u,0.009*u,8,18),gold,linkList);
+      // central stem, gold finial cap and the crystal drop below it
+      var stem=new THREE.Mesh(
+        new THREE.CylinderGeometry(0.026*u,0.04*u,topY+0.3*u,14),gold);
+      stem.position.y=(topY-0.3*u)/2;g.add(stem);
+      var collar=new THREE.Mesh(new THREE.SphereGeometry(0.075*u,18,14),goldBright);
+      collar.scale.y=0.72;collar.position.y=-0.16*u;g.add(collar);
+      var finial=new THREE.Mesh(new THREE.OctahedronGeometry(0.1*u,0),crystalMat);
+      finial.scale.set(0.72,1.55,0.72);finial.position.y=-0.36*u;g.add(finial);
+      // crystal beads + drops, gathered into one instanced mesh
+      var crystals=[];
+      function bead(px,py,pz,s){crystals.push([px,py,pz,s,s,s]);}
+      function drop(px,py,pz,len){crystals.push([px,py,pz,0.034*u,len/2,0.034*u]);}
+      var cupList=[],candleList=[],flameList=[];
+      tiers.forEach(function(tier,ti){
+        var ring=new THREE.Mesh(
+          new THREE.TorusGeometry(tier.r,(0.03-ti*0.004)*u,12,64),
+          ti===1?goldBright:gold);
+        ring.rotation.x=Math.PI/2;ring.position.y=tier.dy;g.add(ring);
+        var ring2=new THREE.Mesh(
+          new THREE.TorusGeometry(tier.r*0.985,0.011*u,8,64),goldBright);
+        ring2.rotation.x=Math.PI/2;ring2.position.y=tier.dy-0.055*u;g.add(ring2);
+        // curved gold arms sweeping from the stem out to this ring,
+        // one tube geometry instanced around the tier
+        var armCurve=new THREE.QuadraticBezierCurve3(
+          new THREE.Vector3(0,tier.dy-0.3*u,0),
+          new THREE.Vector3(tier.r*0.55,tier.dy-0.34*u,0),
+          new THREE.Vector3(tier.r,tier.dy-0.01*u,0));
+        var armList=[];
+        for(var ai=0;ai<tier.n;ai++)
+          armList.push([0,0,0,-(ai/tier.n*Math.PI*2+ti*0.31)]);
+        instanced(new THREE.TubeGeometry(armCurve,14,0.016*u,7),gold,armList);
+        for(var i=0;i<tier.n;i++){
+          var a=i/tier.n*Math.PI*2+ti*0.31;
+          var cx=Math.cos(a)*tier.r,cz=Math.sin(a)*tier.r;
+          // candle cup, candle and flame standing on the ring
+          cupList.push([cx,tier.dy+0.045*u,cz]);
+          candleList.push([cx,tier.dy+0.145*u,cz]);
+          flameList.push([cx,tier.dy+0.275*u,cz,0,0.78,1.5,0.78]);
+          // a crystal drop hanging below the ring between candles
+          var a2=a+Math.PI/tier.n;
+          var dx=Math.cos(a2)*tier.r,dz=Math.sin(a2)*tier.r;
+          var dlen=(i%2?0.2:0.27)*u;
+          bead(dx,tier.dy-0.085*u,dz,0.02*u);
+          drop(dx,tier.dy-0.1*u-dlen/2,dz,dlen);
+          // swag of crystal beads sagging to the next candle
+          var a3=(i+1)/tier.n*Math.PI*2+ti*0.31;
+          var nx=Math.cos(a3)*tier.r,nz=Math.sin(a3)*tier.r;
+          for(var b=1;b<7;b++){
+            var t=b/7,sag=Math.sin(t*Math.PI)*0.13*u;
+            bead(cx+(nx-cx)*t,tier.dy-0.06*u-sag,cz+(nz-cz)*t,0.017*u);
+          }
         }
       });
-      var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glow,transparent:true,opacity:0.3,depthWrite:false}));
-      halo.scale.set(radius*3.4,radius*2.2,1);halo.position.y=0.25;g.add(halo);
+      // cascade strands from the great ring down to the finial
+      for(var ci=0;ci<8;ci++){
+        var ca=ci/8*Math.PI*2+0.2;
+        var sx=Math.cos(ca)*radius*0.97,sz=Math.sin(ca)*radius*0.97;
+        for(var cb=1;cb<7;cb++){
+          var ct=cb/7;
+          bead(sx*(1-ct),-0.06*u-0.24*u*Math.sin(ct*Math.PI*0.72),sz*(1-ct),0.018*u);
+        }
+      }
+      instanced(new THREE.CylinderGeometry(0.052*u,0.026*u,0.045*u,16),
+                goldBright,cupList);
+      instanced(new THREE.CylinderGeometry(0.019*u,0.019*u,0.16*u,10),
+                candleMat,candleList);
+      instanced(new THREE.SphereGeometry(0.032*u,12,10),flameMat,flameList);
+      instanced(new THREE.OctahedronGeometry(1,0),crystalMat,
+        crystals.map(function(c){return[c[0],c[1],c[2],0,c[3],c[4],c[5]];}));
+      // warm glow at the heart of the fixture + a soft halo
+      if(radius>0.8){
+        var warm=new THREE.PointLight(0xffd9a0,22,13,1.9);
+        warm.position.y=0.34*u;g.add(warm);
+      }
+      var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glow,
+        transparent:true,opacity:0.32,depthWrite:false}));
+      halo.scale.set(radius*3.6,radius*2.4,1);halo.position.y=0.3*u;g.add(halo);
+      return g;
     }
-    chandelier(0,3.28,13.9,CH,0.52);
-    chandelier(-0.6,3.55,-1.6,H,0.95);
-    chandelier(4.3,3.55,-21.6,H,0.95);
-    chandelier(8,3.55,-41.4,H,0.95);
+    chandelier(0,3.28,13.9,CH,0.52);      // entrance hall
+    chandelier(0,3.42,-2,H,1.12);         // Room 1 Abstract — room center
+    chandelier(6,3.42,-22,H,1.12);        // Room 2 Godly — room center
+    chandelier(8,3.42,-42,H,1.12);        // Room 3 Nature — room center
     /* small pendants down each corridor */
     function pendant(x,z){
       var g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
@@ -5619,7 +5724,9 @@ a.pill{text-decoration:none;color:var(--ink)}
     }
     g3.guided={idx:Math.max(0,Math.min(GUIDED_ITINERARY.length-1,idx||0)),
                phase:'walk',elapsed:0,dur:1,paused:false,finished:false,
-               legs:null,legIdx:0};
+               legs:null,legIdx:0,
+               lookDir:(g3.camLook&&g3.camLook.clone().sub(g3.camPos).lengthSq()>1e-8)?
+                 g3.camLook.clone().sub(g3.camPos).normalize():null};
     guidedGoTo(g3.guided.idx,true);
     document.getElementById('gx3dHint').classList.add('faded');
   }
@@ -5696,9 +5803,10 @@ a.pill{text-decoration:none;color:var(--ink)}
   function guidedWalkLeg(points,opts){
     opts=opts||{};
     var curve=guidedWalkCurve(points),len=curve.getLength();
-    var speed=opts.speed||1.28; // a gentle gallery stroll, metres per second
+    var speed=opts.speed||1.3; // one consistent gentle stroll on every leg
     return{type:'walk',curve:curve,length:len,
-           dur:Math.max(opts.minDur||2.1,Math.min(opts.maxDur||12.5,len/speed)),
+           yFrom:points[0].y,yTo:points[points.length-1].y,
+           dur:Math.max(opts.minDur||1.7,Math.min(opts.maxDur||16,len/speed)),
            targetCenter:opts.targetCenter||null,
            standPos:opts.standPos||points[points.length-1].clone(),
            prevCenter:opts.prevCenter||null,
@@ -5758,7 +5866,7 @@ a.pill{text-decoration:none;color:var(--ink)}
         points.push(vantage);
       }
       legs.push(guidedWalkLeg(points,{
-        speed:1.9,minDur:2.2,maxDur:9,fovTo:guidedBaseFov(),
+        speed:1.3,minDur:1.9,maxDur:16,fovTo:guidedBaseFov(),
         targetCenter:v3(rv.looks[0]),standPos:vantage,prevCenter:prevCenter}));
       legs.push({type:'reveal',room:toRoom,dur:GUIDED_REVEALS[toRoom].dur,
                  from:vantage,to:drift,looks:rv.looks.map(v3),
@@ -5769,7 +5877,7 @@ a.pill{text-decoration:none;color:var(--ink)}
       guidedRoute(drift,ap.pos).forEach(function(p){pts2.push(p);});
       pts2.push(ap.pos);pts2.push(zoom1.pos);
       legs.push(guidedWalkLeg(pts2,{
-        speed:1.5,minDur:1.8,fovFrom:guidedBaseFov(),fovTo:zoom1.fov,
+        speed:1.3,minDur:1.7,fovFrom:guidedBaseFov(),fovTo:zoom1.fov,
         targetCenter:meta.center.clone(),standPos:zoom1.pos}));
       return legs;
     }
@@ -5792,7 +5900,7 @@ a.pill{text-decoration:none;color:var(--ink)}
     guidedRoute(routeFrom,ap2.pos).forEach(function(p){points.push(p);});
     points.push(ap2.pos);points.push(zoom2.pos);
     legs.push(guidedWalkLeg(points,{
-      speed:(fromRoom!==toRoom?1.7:1.42),minDur:1.9,maxDur:11,
+      speed:1.3,minDur:1.7,maxDur:16,
       fovTo:zoom2.fov,
       targetCenter:meta.center.clone(),standPos:zoom2.pos,
       prevCenter:prevCenter}));
@@ -5823,6 +5931,7 @@ a.pill{text-decoration:none;color:var(--ink)}
     var gd=g3.guided;if(!gd)return;
     gd.finished=true;gd.phase='finish';gd.elapsed=0;
     gd.finishFrom=g3.camPos.clone();gd.finishLookFrom=g3.camLook.clone();
+    gd.finishFovFrom=g3.camera.fov;
     document.getElementById('guidedCount').textContent='Guided Walk · Complete';
     document.getElementById('guidedTitle').textContent='Thank You for Walking With Us';
     document.getElementById('guidedVerse').style.display='none';
@@ -5851,10 +5960,44 @@ a.pill{text-decoration:none;color:var(--ink)}
     if(room>=3)return;
     guidedGoTo(guidedFirstStopOfRoom(room+1),false);
   }
-  function guidedEase(k){return (1-Math.cos(Math.PI*k))/2;} // step off gently, arrive gently
+  /* SMOOTH GLIDE PROFILE — every Guided Walk motion (walking legs,
+     the room-reveal drift and pans, the zoom push-in, eye height,
+     FOV) runs on this one curve: velocity ramps up from rest over
+     the first 30% with a smootherstep ramp (velocity AND
+     acceleration are zero at the start), cruises at a steady speed
+     through the middle, then ramps back down to rest the same way.
+     No head-bob, no bounce, no overshoot, no jerky start or stop:
+     position, velocity and acceleration are all continuous where
+     one leg hands over to the next, and the peak speed is only
+     1/0.7 ≈ 1.43× the leg's mean speed. */
+  var GUIDED_RAMP=0.3;
+  function guidedRampInt(t){return t*t*t*t*(2.5+t*(t-3));} // ∫ smootherstep
+  function guidedEase(k){
+    k=Math.max(0,Math.min(1,k));
+    var r=GUIDED_RAMP;
+    if(k<r)return r*guidedRampInt(k/r)/(1-r);
+    if(k>1-r)return 1-r*guidedRampInt((1-k)/r)/(1-r);
+    return (r/2+(k-r))/(1-r);
+  }
+  function guidedEaseVel(k){ // d(guidedEase)/dk — 0 at both ends, flat cruise
+    k=Math.max(0,Math.min(1,k));
+    var r=GUIDED_RAMP,t;
+    if(k<r)t=k/r;else if(k>1-r)t=(1-k)/r;else return 1/(1-r);
+    return (t*t*t*(10+t*(6*t-15)))/(1-r); // smootherstep(t) / (1-r)
+  }
   function guidedSmooth(a,b,x){
     var t=Math.max(0,Math.min(1,(x-a)/(b-a)));
-    return t*t*(3-2*t);
+    return t*t*t*(10+t*(6*t-15)); // smootherstep: zero slope + curvature at both ends
+  }
+  /* Turn the gaze along the great arc between two directions
+     (slerp), so turns sweep at an even angular rate instead of
+     whipping through the middle the way point-lerping does. */
+  function guidedSlerpDir(a,b,t){
+    var dot=Math.max(-1,Math.min(1,a.dot(b)));
+    if(dot>0.9995)return a.clone().lerp(b,t).normalize();
+    var theta=Math.acos(dot),sin=Math.sin(theta);
+    return a.clone().multiplyScalar(Math.sin((1-t)*theta)/sin)
+      .add(b.clone().multiplyScalar(Math.sin(t*theta)/sin)).normalize();
   }
   function updateGuided(dt){
     var gd=g3.guided;
@@ -5870,15 +6013,19 @@ a.pill{text-decoration:none;color:var(--ink)}
       g3.camera.updateProjectionMatrix();
       if(leg.type==='reveal'){
         // stand inside the doorway, drifting slowly forward while the
-        // gaze turns wall to wall, resting a beat on each wall
+        // gaze turns wall to wall along a smooth arc (slerp), easing
+        // to rest on each wall before turning to the next
         var se=guidedEase(k);
         g3.camPos=leg.from.clone().lerp(leg.to,se);
         var seg=Math.min(leg.looks.length-2,
           Math.floor(k*(leg.looks.length-1)));
-        var sk=Math.min(1,(k*(leg.looks.length-1)-seg)*1.3);
-        var sle=sk*sk*(3-2*sk);
-        g3.camLook=leg.looks[seg].clone().lerp(leg.looks[seg+1],sle);
-        moving=gd.paused?0:0.3;
+        var sk=Math.min(1,k*(leg.looks.length-1)-seg);
+        var dirFrom=leg.looks[seg].clone().sub(g3.camPos).normalize();
+        var dirTo=leg.looks[seg+1].clone().sub(g3.camPos).normalize();
+        g3.camLook=g3.camPos.clone()
+          .add(guidedSlerpDir(dirFrom,dirTo,guidedEase(sk)).multiplyScalar(5));
+        moving=gd.paused?0:
+          leg.from.distanceTo(leg.to)*guidedEaseVel(k)/gd.dur;
       }else{
         /* Walking: the camera travels the path at eye height, looking
            where it is going — then, as it nears the painting, the gaze
@@ -5886,23 +6033,37 @@ a.pill{text-decoration:none;color:var(--ink)}
            the body moving through the room, not a zoom. */
         var e=guidedEase(k);
         var pos=leg.curve.getPointAt(e);
+        // steady eye height: one slow, monotonic rise or dip from
+        // the height we set off at to the height we stop at, on the
+        // same glide profile — never bobbing up and down over the
+        // route waypoints in between
+        pos.y=leg.yFrom+(leg.yTo-leg.yFrom)*e;
         var tangent=leg.curve.getTangentAt(e);
+        tangent.y=0;
+        if(tangent.lengthSq()>1e-8)tangent.normalize();
         var ahead=pos.clone().add(tangent.multiplyScalar(3.4));
         if(leg.targetCenter)
           ahead.y=pos.y+(leg.targetCenter.y-pos.y)*0.35;
         var look=ahead;
         if(leg.targetCenter){
+          // turn onto the painting along a smooth arc as we near it
           var blend=1-guidedSmooth(2.3,4.8,pos.distanceTo(leg.standPos));
-          look=ahead.clone().lerp(leg.targetCenter,blend);
+          var dirAhead=ahead.clone().sub(pos).normalize();
+          var dirTarget=leg.targetCenter.clone().sub(pos).normalize();
+          look=pos.clone().add(
+            guidedSlerpDir(dirAhead,dirTarget,blend).multiplyScalar(4));
         }
         if(leg.prevCenter&&k<0.22){
-          // a last look at the painting we are leaving, then turn away
+          // a last look at the painting we are leaving, then turn
+          // away along a smooth arc
           var turn=guidedSmooth(0.02,0.22,k);
-          look=leg.prevCenter.clone().lerp(look,turn);
+          var dirPrev=leg.prevCenter.clone().sub(pos).normalize();
+          var dirLook=look.clone().sub(pos).normalize();
+          look=pos.clone().add(
+            guidedSlerpDir(dirPrev,dirLook,turn).multiplyScalar(4));
         }
         g3.camPos=pos;g3.camLook=look;
-        moving=gd.paused?0:
-          leg.length*(Math.PI/2)*Math.sin(Math.PI*k)/leg.dur;
+        moving=gd.paused?0:leg.length*guidedEaseVel(k)/leg.dur;
       }
       if(k>=1&&!gd.paused){
         if(gd.legIdx<gd.legs.length-1){gd.legIdx++;guidedStartLeg();}
@@ -5917,11 +6078,14 @@ a.pill{text-decoration:none;color:var(--ink)}
     }else if(gd.phase==='finish'){ // step back to take in the whole room
       var fk=Math.min(1,gd.elapsed/3.4);
       var fe=guidedEase(fk);
-      g3.camPos=gd.finishFrom.clone().lerp(new THREE.Vector3(8,1.95,-39.4),fe);
-      g3.camLook=gd.finishLookFrom.clone().lerp(new THREE.Vector3(8,2.15,-48),fe);
-      g3.camera.fov+=(guidedBaseFov()-g3.camera.fov)*Math.min(1,dt*2.2);
+      var finishTo=new THREE.Vector3(8,1.95,-39.4);
+      g3.camPos=gd.finishFrom.clone().lerp(finishTo,fe);
+      g3.camLook=new THREE.Vector3(8,2.15,-48);
+      g3.camera.fov=(gd.finishFovFrom!==undefined?gd.finishFovFrom:guidedBaseFov())+
+        (guidedBaseFov()-(gd.finishFovFrom!==undefined?gd.finishFovFrom:guidedBaseFov()))*fe;
       g3.camera.updateProjectionMatrix();
-      moving=gd.paused?0:0.9*Math.sin(Math.PI*fk);
+      moving=gd.paused?0:
+        gd.finishFrom.distanceTo(finishTo)*guidedEaseVel(fk)/3.4;
     }else{ // dwell: stopped before the painting, it ZOOMS IN — a
             // gentle push-in from the wider framing where the stop
             // began (~58% of the view) to the close-up (~86%, the
@@ -5932,36 +6096,51 @@ a.pill{text-decoration:none;color:var(--ink)}
       var meta=g3.paintings[guidedMesh(gd.idx)].userData;
       var stand=guidedStandPose(gd.idx);
       var zoom=guidedZoomStartPose(gd.idx,stand);
-      var swayT=performance.now()/1000;
-      var right=guidedWallRight(meta);
-      var pos2=stand.pos.clone()
-        .add(right.multiplyScalar(Math.sin(swayT*0.42)*0.006));
-      pos2.y+=Math.sin(swayT*0.57)*0.004;
+      // perfectly still while stopped: no sway, no bob — the
+      // painting sits centered and steady in its frame
+      var pos2=stand.pos.clone();
       if(meta.wholeSeries){
         g3.camera.fov=stand.fov;g3.camera.updateProjectionMatrix();
-        var settle=guidedSmooth(0,GUIDED_SETTLE,gd.elapsed);
+        var settle=guidedEase(Math.min(1,gd.elapsed/GUIDED_SETTLE));
         g3.camPos=(gd.dwellFrom||pos2).clone().lerp(pos2,settle);
-        g3.camLook=(gd.dwellLookFrom||meta.center).clone()
-          .lerp(meta.center,settle);
+        g3.camLook=meta.center.clone();
         moving=0;
         if(!gd.paused&&!gd.finished&&
            gd.elapsed>=GUIDED_SETTLE+guidedHold(gd.idx))guidedStep(1);
       }else{
-        // push-in over GUIDED_ZOOM_DUR with an ease at both ends,
-        // gaze locked on the painting's center the whole way, then
-        // hold the close-up until the stop's total time is up
-        var zk=guidedEase(Math.min(1,gd.elapsed/GUIDED_ZOOM_DUR));
+        // push-in over GUIDED_ZOOM_DUR on the glide profile (rest
+        // at both ends, steady cruise between), gaze locked on the
+        // painting's center the whole way, then hold the close-up
+        // perfectly still until the stop's total time is up
+        var zkRaw=Math.min(1,gd.elapsed/GUIDED_ZOOM_DUR);
+        var zk=guidedEase(zkRaw);
         g3.camera.fov=zoom.fov+(stand.fov-zoom.fov)*zk;
         g3.camera.updateProjectionMatrix();
         var fromPos=gd.dwellFrom||zoom.pos;
         g3.camPos=fromPos.clone().lerp(pos2,zk);
-        var lookK=guidedSmooth(0,GUIDED_SETTLE,gd.elapsed);
-        g3.camLook=(gd.dwellLookFrom||meta.center).clone()
-          .lerp(meta.center,lookK);
-        moving=gd.paused?0:0.35*Math.sin(Math.PI*Math.min(1,gd.elapsed/GUIDED_ZOOM_DUR));
+        g3.camLook=meta.center.clone();
+        moving=gd.paused?0:
+          fromPos.distanceTo(pos2)*guidedEaseVel(zkRaw)/GUIDED_ZOOM_DUR;
         if(!gd.paused&&!gd.finished&&
            gd.elapsed>=guidedHold(gd.idx))guidedStep(1);
       }
+    }
+    /* GAZE DAMPING — the head turns like a head, not a tripod:
+       the actual gaze direction slerps toward wherever this phase
+       wants to look with a short exponential settle, so corners,
+       leg hand-overs and reveal-to-walk turns all sweep smoothly
+       with no snap, while a stopped close-up still settles dead
+       center on the painting well within the zoom. */
+    var desiredDir=g3.camLook.clone().sub(g3.camPos);
+    if(desiredDir.lengthSq()>1e-8){
+      desiredDir.normalize();
+      if(!gd.lookDir)gd.lookDir=desiredDir.clone();
+      else{
+        var tau=gd.phase==='dwell'?0.12:0.3;
+        gd.lookDir=guidedSlerpDir(gd.lookDir,desiredDir,
+                                  1-Math.exp(-dt/tau));
+      }
+      g3.camLook=g3.camPos.clone().add(gd.lookDir.clone().multiplyScalar(4));
     }
     g3.t=nearestPathU(g3.camPos);
     return moving;
@@ -6001,7 +6180,7 @@ a.pill{text-decoration:none;color:var(--ink)}
     }
     if(!g3.guided&&(g3.keys['a']||g3.keys['arrowleft']))g3.yaw=Math.min(1.2,g3.yaw+dt*1.5);
     if(!g3.guided&&(g3.keys['d']||g3.keys['arrowright']))g3.yaw=Math.max(-1.2,g3.yaw-dt*1.5);
-    g3.bobDist+=moving*dt;
+    if(!g3.guided)g3.bobDist+=moving*dt;
     var pos,look;
     if(g3.guided){
       pos=g3.camPos.clone();look=g3.camLook.clone();
@@ -6016,8 +6195,11 @@ a.pill{text-decoration:none;color:var(--ink)}
       look=g3.takeover.fromLook.clone().lerp(look,te);
       if(tk>=1)g3.takeover=null;
     }
-    var bobAmp=0.024*Math.min(1,moving/1.15);
-    var bob=moving>0.08?Math.sin(g3.bobDist*7.4)*bobAmp:0;
+    /* The Guided Walk glides at a perfectly steady eye height —
+       no head-bob at all. (The free walk keeps only a whisper of
+       step motion, and only while you hold Walk Forward yourself.) */
+    var bobAmp=g3.guided?0:0.008*Math.min(1,moving/1.15);
+    var bob=(!g3.guided&&moving>0.08)?Math.sin(g3.bobDist*7.4)*bobAmp:0;
     g3.camera.position.set(pos.x,pos.y+bob,pos.z);
     var dirV=look.clone().sub(pos).normalize();
     if(g3.guided){
@@ -6039,7 +6221,7 @@ a.pill{text-decoration:none;color:var(--ink)}
     g3.camera.lookAt(pos.clone().add(dirV));
     g3.camPos=g3.camera.position.clone();
     g3.camLook=pos.clone().add(dirV);
-    if(moving>0.08)g3.camera.rotateZ(Math.sin(g3.bobDist*3.7)*0.005*Math.min(1,moving/1.15));
+    if(!g3.guided&&moving>0.08)g3.camera.rotateZ(Math.sin(g3.bobDist*3.7)*0.002*Math.min(1,moving/1.15));
     /* entrance doors swing open as you approach, close behind you on return */
     if(g3.doors){
       var open=Math.max(0,Math.min(1,(12.3-pos.z)/1.7));
