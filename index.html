@@ -1286,7 +1286,7 @@ a.pill{text-decoration:none;color:var(--ink)}
         <div class="gallery-room" id="gallery-room">
           <div class="kicker">Step inside</div>
           <div class="room-sign">The Walk-Through Gallery</div>
-          <p>Step inside a <strong>real 3D gallery</strong>: walk through the doors and down the corridor into <strong>Room 1 — Abstract Art</strong>, where Marion's <strong>five-piece rose series</strong> hangs together as the centerpiece of the main wall, with nine more of her abstract paintings around the room. Then walk the corridor on to <strong>Room 2 — Godly Pictures</strong>, her nine <strong>Fruits Of The Spirit</strong> paintings with four more Godly pictures, and <strong>Room 3 — Nature Paintings</strong>. The <strong>Guided Walk</strong> takes a quick look around each room — in Room 1 it first stands back to take in <strong>all five rose panels together as one series, from a distance</strong>, then walks to the other walls and up close to <strong>each of the nine abstracts individually</strong>; then all 13 in Room 2 (each of the nine Fruits paintings on its own, plus four more Godly pictures) and all 6 in Room 3 — stopping before each painting and <strong>zooming in close</strong>, hands-free, each one whole and centered in its gold frame, while the <strong>sound changes room to room</strong> — an upbeat saxophone line over an electronic beat in Abstract, quiet worship piano in Godly Pictures, and <strong>birds chirping over a gentle waterfall</strong> in Nature. Drag to look around on your own, and tap any painting to see it hanging in a color-coordinated living space.</p>
+          <p>Step inside a <strong>real 3D gallery</strong>: walk through the doors and down the corridor into <strong>Room 1 — Abstract Art</strong>, where Marion's <strong>five-piece rose series</strong> hangs together as the centerpiece of the main wall, with nine more of her abstract paintings around the room. Then walk the corridor on to <strong>Room 2 — Godly Pictures</strong>, her nine <strong>Fruits Of The Spirit</strong> paintings with four more Godly pictures, and <strong>Room 3 — Nature Paintings</strong>. The <strong>Guided Walk</strong> takes a quick look around each room — in Room 1 it first stands back to take in <strong>all five rose panels together as one series, from a distance</strong>, then walks to the other walls and up close to <strong>each of the nine abstracts individually</strong>; then all 13 in Room 2 (each of the nine Fruits paintings on its own, plus four more Godly pictures) and all 6 in Room 3 — stopping before each painting and <strong>zooming in close</strong>, hands-free, each one whole and centered in its gold frame, while the <strong>sound changes room to room</strong> — a clean deep-bass saxobeat — smooth saxophone over a deep house groove — in Abstract, quiet worship piano in Godly Pictures, and <strong>birds chirping over a gentle waterfall</strong> in Nature. Drag to look around on your own, and tap any painting to see it hanging in a color-coordinated living space.</p>
           <div class="gx-facade" aria-hidden="true">
             <div class="gx-facade-sign">Marion's Art</div>
             <div class="gx-facade-tag">Faith &nbsp;•&nbsp; Love &nbsp;•&nbsp; Hope</div>
@@ -1303,7 +1303,7 @@ a.pill{text-decoration:none;color:var(--ink)}
           <div class="gx-enter-row">
             <button class="btn btn-gold tour-start" type="button" data-tour-start style="margin-top:0">Enter the Gallery — Walk In →</button>
           </div>
-          <p class="tour-how">A live 3D walk: entrance doors → corridor → Room 1 Abstract Art (rose series centerpiece) → corridor → Room 2 Godly Pictures → corridor → Room 3 Nature Paintings • The Guided Walk first shows the rose series together from a distance, then walks up to each other painting and zooms in close at every stop, hands-free, with the sound changing room to room — upbeat saxophone over an electronic beat in Abstract, soft worship piano in Godly Pictures, birds and a waterfall in Nature; tap ♪ Gallery Sound inside to mute • Or hold Walk Forward to stroll on your own, drag to look around, tap a painting to see it in a living space</p>
+          <p class="tour-how">A live 3D walk: entrance doors → corridor → Room 1 Abstract Art (rose series centerpiece) → corridor → Room 2 Godly Pictures → corridor → Room 3 Nature Paintings • The Guided Walk first shows the rose series together from a distance, then walks up to each other painting and zooms in close at every stop, hands-free, with the sound changing room to room — a clean deep-bass saxobeat in Abstract, soft worship piano in Godly Pictures, birds and a waterfall in Nature; tap ♪ Gallery Sound inside to mute • Or hold Walk Forward to stroll on your own, drag to look around, tap a painting to see it in a living space</p>
           <div class="gx-rooms">
             <article class="gx-room-card">
               <div class="gx-num">1</div>
@@ -2634,11 +2634,13 @@ a.pill{text-decoration:none;color:var(--ink)}
      GALLERY SOUND — the music changes room to room, all synthesized
      in the browser. No recordings, no external audio files, so it
      works in the exported single file exactly as here.
-       Room 1 Abstract: an upbeat electronic groove (116 BPM —
-         four-on-the-floor kick, claps, driving hats and bass,
-         chord stabs) under a saxophone-style lead — breathy
-         sawtooth through formant filtering, with scoops, falls,
-         vibrato and quick runs (a synthesized approximation of
+       Room 1 Abstract: a cleaner deep-bass saxobeat (122 BPM
+         deep-house groove — soft deep four-on-the-floor kick,
+         smooth offbeat sub bass, gentle offbeat hats and shaker,
+         warm Rhodes chords) under a polished saxophone-style
+         lead — smooth and breathy through formant filtering,
+         with scoops, falls and late vibrato, held notes and
+         space between phrases (a synthesized approximation of
          a sax, not a recording).
        Room 2 Godly: soft worship-style instrumental — slow piano
          arpeggios and melody over warm pads (synthesized piano).
@@ -2853,8 +2855,8 @@ a.pill{text-decoration:none;color:var(--ink)}
     }
   }
 
-  /* ---------- Room 1 Abstract: upbeat saxophone + electronic beat ---------- */
-  var ABSTRACT_BPM=116; // upbeat — the EQ/LED pulse reads this too
+  /* ---------- Room 1 Abstract: cleaner deep-bass saxobeat ---------- */
+  var ABSTRACT_BPM=122; // deep-house groove — the EQ/LED pulse reads this too
   var ABSTRACT_STEP=60/ABSTRACT_BPM/4; // sixteenth notes
   var ABSTRACT_CHORDS=[ // Am7 – Fmaj7 – Cmaj7 – G7, one bar each
     {root:110.00,pad:[220.00,261.63,329.63,392.00]},
@@ -2862,39 +2864,30 @@ a.pill{text-decoration:none;color:var(--ink)}
     {root:130.81,pad:[261.63,329.63,392.00,493.88]},
     {root:98.00, pad:[196.00,246.94,293.66,349.23]}];
   /* the sax line, eight bars over the four-chord loop so the riff
-     answers itself instead of repeating flat. Per note:
+     answers itself instead of repeating flat. Cleaner and more
+     spacious than a busy lead: long held notes, rests between
+     phrases, only the occasional short pickup. Per note:
      [frequency, start step, length in steps, shape, accent] —
      shape 'scoop' bends up into the note, 'fall' drops off the
-     end of it, plain notes tongue in clean; short notes are the
-     quick runs between the held ones. A minor pentatonic with a
-     dorian lift, sitting in alto-sax range. */
+     end of it, plain notes tongue in clean. A minor pentatonic
+     with a dorian lift, sitting in alto-sax range. */
   var ABSTRACT_MELODY=[
-    [[659.25,0,3,'scoop',1.05],[587.33,3,1,'',0.9],[523.25,4,2],
-     [440.00,6,2],[523.25,8,1,'',0.9],[587.33,9,1,'',0.9],
-     [659.25,10,2],[783.99,12,3,'',1.05],[659.25,15,1,'',0.9]],
-    [[698.46,0,3,'scoop',1.05],[659.25,3,1,'',0.9],[587.33,4,2],
-     [523.25,6,2],[440.00,8,3,'scoop'],[523.25,11,1,'',0.9],
-     [587.33,12,1,'',0.9],[698.46,13,3,'fall',1.05]],
-    [[783.99,0,2,'',1.05],[659.25,2,1,'',0.9],[587.33,3,1,'',0.9],
-     [659.25,4,4,'scoop',1.05],[523.25,8,2],[587.33,10,1,'',0.9],
-     [659.25,11,1,'',0.9],[783.99,12,2],[880.00,14,2,'',1.05]],
-    [[493.88,0,2],[587.33,2,1,'',0.9],[493.88,3,1,'',0.9],
-     [440.00,4,2],[392.00,6,2],[440.00,8,1,'',0.9],
-     [493.88,9,1,'',0.9],[587.33,10,1,'',0.9],[659.25,11,1,'',0.95],
-     [587.33,12,1,'',0.9],[493.88,13,1,'',0.9],[440.00,14,2,'fall']],
-    [[880.00,0,3,'scoop',1.05],[783.99,3,1,'',0.9],[659.25,4,2],
-     [587.33,6,2],[659.25,8,1,'',0.9],[783.99,9,1,'',0.9],
-     [880.00,10,4,'',1.05],[783.99,14,1,'',0.9],[659.25,15,1,'',0.9]],
-    [[698.46,0,2],[880.00,2,2,'',1.05],[783.99,4,1,'',0.9],
-     [698.46,5,1,'',0.9],[659.25,6,2],[587.33,8,2],[523.25,10,2],
-     [587.33,12,1,'',0.9],[698.46,13,3,'scoop',1.05]],
-    [[659.25,0,1,'',0.95],[783.99,1,1,'',0.95],[880.00,2,2,'',1.05],
-     [783.99,4,2],[659.25,6,2],[587.33,8,1,'',0.9],
-     [659.25,9,1,'',0.9],[783.99,10,2],[659.25,12,4,'fall',1.05]],
-    [[587.33,0,1,'',0.9],[493.88,1,1,'',0.9],[440.00,2,1,'',0.9],
-     [493.88,3,1,'',0.9],[587.33,4,2],[659.25,6,2],
-     [587.33,8,1,'',0.9],[493.88,9,1,'',0.9],[440.00,10,2],
-     [392.00,12,2],[440.00,14,1,'',0.95],[493.88,15,1,'',0.95]]];
+    [[659.25,0,6,'scoop',1.0],[587.33,6,2,'',0.9],[523.25,8,4],
+     [440.00,12,3,'fall',0.92]],
+    [[698.46,0,6,'scoop',1.0],[659.25,6,2,'',0.9],[523.25,8,3],
+     [440.00,12,4,'fall',0.92]],
+    [[783.99,0,4,'',1.0],[659.25,4,4,'scoop'],[587.33,8,2,'',0.9],
+     [523.25,10,6,'fall',0.95]],
+    [[493.88,0,3],[587.33,3,3],[659.25,6,4,'scoop',1.0],
+     [587.33,10,2,'',0.9],[493.88,12,4,'fall',0.92]],
+    [[880.00,0,6,'scoop',1.02],[783.99,6,2,'',0.9],
+     [659.25,8,6,'',0.98],[587.33,14,2,'',0.9]],
+    [[698.46,0,4],[880.00,4,4,'scoop',1.0],[783.99,8,2,'',0.9],
+     [698.46,10,6,'fall',0.95]],
+    [[659.25,0,3],[783.99,3,3],[880.00,6,6,'scoop',1.02],
+     [783.99,12,4,'fall',0.92]],
+    [[587.33,0,4],[493.88,4,2,'',0.9],[440.00,6,4],
+     [392.00,10,2,'',0.9],[440.00,12,4,'fall',0.92]]];
   /* ---------- Room 2 Godly: soft worship piano + pad ---------- */
   var GODLY_CHORD_DUR=4.8; // slow, reverent — one chord per breath
   var GODLY_CHORDS=[ // C – G – Am – F
@@ -2910,14 +2903,17 @@ a.pill{text-decoration:none;color:var(--ink)}
     var ctx=music.ctx,out=ctx.createGain();out.gain.value=1;
     out.connect(music.buses[1]);
     var o=ctx.createOscillator();o.type='sine';
-    o.frequency.setValueAtTime(128,when);
-    o.frequency.exponentialRampToValueAtTime(46,when+0.12);
+    /* soft, deep house kick: a round sine drop into the sub
+       range with a longer, smoother tail — felt more than heard,
+       no hard click on the front */
+    o.frequency.setValueAtTime(112,when);
+    o.frequency.exponentialRampToValueAtTime(43,when+0.14);
     var g=ctx.createGain();
     g.gain.setValueAtTime(0,when);
-    g.gain.linearRampToValueAtTime(peak,when+0.008);
-    g.gain.exponentialRampToValueAtTime(0.0001,when+0.24);
-    o.connect(g);g.connect(out);o.start(when);o.stop(when+0.3);
-    musicVoice(out,[o],when+0.35);
+    g.gain.linearRampToValueAtTime(peak,when+0.010);
+    g.gain.exponentialRampToValueAtTime(0.0001,when+0.30);
+    o.connect(g);g.connect(out);o.start(when);o.stop(when+0.36);
+    musicVoice(out,[o],when+0.4);
   }
   function noiseHit(when,peak,dur,freq,type){
     var ctx=music.ctx,out=ctx.createGain();out.gain.value=1;
@@ -2969,39 +2965,42 @@ a.pill{text-decoration:none;color:var(--ink)}
     });
     musicVoice(out,oscs,when+dur+0.1);
   }
-  /* one saxophone-style note: a breathy sawtooth reed through a
-     formant peak and a lowpass that opens on the attack (the bite)
-     then settles, a whisper of filtered breath noise and reed
-     buzz on top, vibrato that blooms late on held notes, and
-     expressive pitch — 'scoop' bends up into the note, 'fall'
-     drops off its end. A synthesized approximation of a sax. */
+  /* one saxophone-style note, polished for the deep saxobeat:
+     a smooth sawtooth reed warmed with a sine fundamental,
+     through a gentle formant peak and a lowpass that opens
+     softly on the attack then settles dark — only a whisper of
+     breath and reed buzz, so there is no harsh edge — vibrato
+     that blooms late on held notes, and expressive pitch:
+     'scoop' bends up into the note, 'fall' drops off its end.
+     A tasteful echo send lets each phrase ring into the space
+     after it. A synthesized approximation of a sax. */
   function saxNote(when,freq,dur,peak,shape){
     var ctx=music.ctx,out=ctx.createGain();out.gain.value=1;
     out.connect(music.buses[1]);
-    var send=ctx.createGain();send.gain.value=0.22;
+    var send=ctx.createGain();send.gain.value=0.30;
     out.connect(send);send.connect(music.echoSend);
-    var tone=ctx.createBiquadFilter();tone.type='lowpass';tone.Q.value=1.1;
-    tone.frequency.setValueAtTime(750,when);
+    var tone=ctx.createBiquadFilter();tone.type='lowpass';tone.Q.value=0.7;
+    tone.frequency.setValueAtTime(650,when);
     tone.frequency.exponentialRampToValueAtTime(
-      2100+freq*0.9,when+Math.min(0.14,Math.max(0.04,dur*0.45)));
-    tone.frequency.exponentialRampToValueAtTime(1500+freq*0.55,when+dur);
+      1500+freq*0.5,when+Math.min(0.16,Math.max(0.05,dur*0.5)));
+    tone.frequency.exponentialRampToValueAtTime(1150+freq*0.35,when+dur);
     tone.connect(out);
     /* the body formant — where a sax bell speaks */
     var formant=ctx.createBiquadFilter();formant.type='peaking';
-    formant.frequency.value=1150;formant.Q.value=0.8;formant.gain.value=5;
+    formant.frequency.value=1050;formant.Q.value=0.7;formant.gain.value=3;
     formant.connect(tone);
     /* a little reed buzz above the formant */
     var reed=ctx.createBiquadFilter();reed.type='bandpass';
     reed.frequency.value=2600;reed.Q.value=1.4;
-    var reedGain=ctx.createGain();reedGain.gain.value=0.18;
+    var reedGain=ctx.createGain();reedGain.gain.value=0.05;
     reed.connect(reedGain);reedGain.connect(tone);
-    var attack=Math.min(0.05,dur*0.25);
+    var attack=Math.min(0.07,dur*0.3);
     var settle=Math.max(attack+0.02,Math.min(0.18,dur*0.6));
     var env=ctx.createGain();
     env.gain.setValueAtTime(0,when);
-    env.gain.linearRampToValueAtTime(peak*1.08,when+attack); // tongued bite
-    env.gain.linearRampToValueAtTime(peak*0.86,when+settle);
-    env.gain.setValueAtTime(peak*0.86,when+Math.max(settle,dur-0.07));
+    env.gain.linearRampToValueAtTime(peak,when+attack); // soft tongue, no bite
+    env.gain.linearRampToValueAtTime(peak*0.9,when+settle);
+    env.gain.setValueAtTime(peak*0.9,when+Math.max(settle,dur-0.07));
     env.gain.linearRampToValueAtTime(0,when+dur);
     env.connect(formant);env.connect(reed);
     /* breath: filtered noise riding under the reed */
@@ -3012,20 +3011,20 @@ a.pill{text-decoration:none;color:var(--ink)}
     var breathGain=ctx.createGain();
     breathGain.gain.setValueAtTime(0,when);
     breathGain.gain.linearRampToValueAtTime(
-      peak*0.16,when+Math.min(0.09,dur*0.4));
+      peak*0.06,when+Math.min(0.09,dur*0.4));
     breathGain.gain.linearRampToValueAtTime(0,when+dur);
     breath.connect(breathFilter);breathFilter.connect(breathGain);
     breathGain.connect(tone);
     breath.start(when,Math.random()*3);breath.stop(when+dur+0.05);
     /* vibrato blooms late, the way a held sax note warms up */
-    var vib=ctx.createOscillator();vib.type='sine';vib.frequency.value=5.6;
+    var vib=ctx.createOscillator();vib.type='sine';vib.frequency.value=5.0;
     var vibGain=ctx.createGain();vibGain.gain.value=0;
     vibGain.gain.setValueAtTime(0,when);
     vibGain.gain.linearRampToValueAtTime(0,when+dur*0.45);
-    vibGain.gain.linearRampToValueAtTime(freq*0.0085,when+dur*0.85);
+    vibGain.gain.linearRampToValueAtTime(freq*0.006,when+dur*0.85);
     vib.connect(vibGain);vib.start(when);vib.stop(when+dur+0.05);
     var oscs=[vib,breath];
-    [['sawtooth',0,0.82],['sawtooth',5,0.34]].forEach(function(part){
+    [['sawtooth',0,0.72],['sawtooth',4,0.18],['sine',0,0.30]].forEach(function(part){
       var o=ctx.createOscillator();o.type=part[0];o.detune.value=part[1];
       if(shape==='scoop'){
         o.frequency.setValueAtTime(freq*0.93,when);
@@ -3048,28 +3047,57 @@ a.pill{text-decoration:none;color:var(--ink)}
     });
     musicVoice(out,oscs,when+dur+0.1);
   }
-  /* one short electronic chord stab, syncopated against the beat */
-  function stabChord(when,freqs,peak){
+  /* one deep sub-bass note for Room 1: a pure sine fundamental
+     down in the sub range carrying the weight, a quiet octave
+     harmonic so the line still reads on a phone speaker, and a
+     low lowpass keeping it round and clean. The envelope swells
+     in softly and releases before the next kick, the way an
+     offbeat deep-house bassline breathes around the beat. */
+  function deepBassNote(when,freq,dur,peak){
     var ctx=music.ctx,out=ctx.createGain();out.gain.value=1;
     out.connect(music.buses[1]);
     var f=ctx.createBiquadFilter();f.type='lowpass';
-    f.frequency.value=1800;f.Q.value=0.7;f.connect(out);
-    var env=ctx.createGain();
-    env.gain.setValueAtTime(0,when);
-    env.gain.linearRampToValueAtTime(peak,when+0.01);
-    env.gain.exponentialRampToValueAtTime(0.0001,when+0.22);
-    env.connect(f);
+    f.frequency.value=320;f.Q.value=0.4;f.connect(out);
+    var oscs=[];
+    [[1,1],[2,0.22]].forEach(function(part){
+      var o=ctx.createOscillator();o.type='sine';
+      o.frequency.value=freq*part[0];
+      var g=ctx.createGain();
+      g.gain.setValueAtTime(0,when);
+      g.gain.linearRampToValueAtTime(peak*part[1],when+0.03);
+      g.gain.setValueAtTime(peak*part[1],when+Math.max(0.04,dur-0.10));
+      g.gain.linearRampToValueAtTime(0,when+dur);
+      o.connect(g);g.connect(f);o.start(when);o.stop(when+dur+0.05);
+      oscs.push(o);
+    });
+    musicVoice(out,oscs,when+dur+0.1);
+  }
+  /* one warm Rhodes-style chord for Room 1: each note a sine
+     fundamental with a soft bell harmonic that fades faster,
+     a gentle attack and a long smooth decay, through a warm
+     lowpass — the mellow electric-piano wash a deep saxobeat
+     floats on. A whisper goes to the shared echo. */
+  function rhodesChord(when,freqs,dur,peak){
+    var ctx=music.ctx,out=ctx.createGain();out.gain.value=1;
+    out.connect(music.buses[1]);
+    var send=ctx.createGain();send.gain.value=0.14;
+    out.connect(send);send.connect(music.echoSend);
+    var f=ctx.createBiquadFilter();f.type='lowpass';
+    f.frequency.value=1600;f.Q.value=0.4;f.connect(out);
     var oscs=[];
     freqs.forEach(function(freq){
-      [['triangle',0.5],['sawtooth',0.16]].forEach(function(part){
-        var o=ctx.createOscillator();o.type=part[0];o.frequency.value=freq;
-        var g=ctx.createGain();g.gain.value=part[1];
-        o.connect(g);g.connect(env);
-        o.start(when);o.stop(when+0.28);
+      [[1,1,dur],[2,0.28,dur*0.45],[3,0.07,dur*0.22]].forEach(function(part){
+        var o=ctx.createOscillator();o.type='sine';
+        o.frequency.value=freq*part[0];
+        var g=ctx.createGain();
+        g.gain.setValueAtTime(0,when);
+        g.gain.linearRampToValueAtTime(peak*part[1],when+0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001,when+part[2]);
+        o.connect(g);g.connect(f);o.start(when);o.stop(when+part[2]+0.05);
         oscs.push(o);
       });
     });
-    musicVoice(out,oscs,when+0.32);
+    musicVoice(out,oscs,when+dur+0.1);
   }
   /* one soft piano note: fundamental + fading harmonics, long decay */
   function pianoNote(when,freq,dur,peak){
@@ -3093,25 +3121,31 @@ a.pill{text-decoration:none;color:var(--ink)}
     musicVoice(out,oscs,when+dur+0.1);
   }
   function abstractStep(when,step,bar){
+    /* the cleaner deep saxobeat, one 16-step bar at 122 BPM.
+       Deliberately uncluttered: soft deep kick on every beat,
+       sub bass and open hat answering on the offbeats, a gentle
+       shaker on the 8ths, warm Rhodes chords, and the sax
+       floating over the top. No claps, no ghost hats, no stabs. */
     var chord=ABSTRACT_CHORDS[bar%4];
-    if(step%4===0)kickNote(when,step===0?0.19:0.155);       // four on the floor
-    if(step===4||step===12){                                  // clap + snap
-      noiseHit(when,0.050,0.12,1700,'bandpass');
-      noiseHit(when,0.014,0.06,6000,'highpass');
+    if(step%4===0)kickNote(when,step===0?0.165:0.145); // soft, deep, four on the floor
+    if(step%4===2){                                     // the offbeat answer
+      /* deep sub bass, an octave below the chord root, walking
+         root – root – fifth – root across the bar */
+      var mult=[1,1,1.5,1][(step-2)/4];
+      deepBassNote(when,chord.root*0.5*mult,0.40,0.115);
+      noiseHit(when,0.016,0.14,7800,'highpass');        // gentle open offbeat hat
     }
-    if(step%4===2)noiseHit(when,0.021,0.075,7600,'highpass'); // offbeat hat
-    if(step%2===1)noiseHit(when,0.0075,0.032,8200,'highpass');// ghost 16ths
-    if(step===0)padChord(when,chord.pad,2.25,0.0155,music.buses[1],1450);
-    if(step%2===0){                                           // driving 8th bass
-      var mult=[1,1,2,1,1,1.5,1,2][step/2];
-      bassNote(when,chord.root*mult,0.17,
-               step%4===0?0.072:0.060,music.buses[1]);
+    if(step%2===0)                                      // soft shaker on the 8ths
+      noiseHit(when,step%4===0?0.006:0.0045,0.05,9000,'highpass');
+    if(step===0){                                       // warm Rhodes + a whisper of pad
+      rhodesChord(when,chord.pad,2.1,0.020);
+      padChord(when,chord.pad,2.1,0.006,music.buses[1],1100);
     }
-    if(step===7||step===15)stabChord(when,chord.pad,0.011);   // syncopated stab
+    if(step===10)rhodesChord(when,chord.pad,1.1,0.011); // soft answering chord
     ABSTRACT_MELODY[bar%8].forEach(function(note){
       if(note[1]===step)
-        saxNote(when,note[0],note[2]*ABSTRACT_STEP*0.96,
-                0.058*(note[4]||1),note[3]);
+        saxNote(when,note[0],note[2]*ABSTRACT_STEP*0.94,
+                0.052*(note[4]||1),note[3]);
     });
   }
   function godlyChord(when,idx){
@@ -4810,7 +4844,7 @@ a.pill{text-decoration:none;color:var(--ink)}
        the frames' bottom edge), two slim speaker towers flanking
        the entry door clear of the south-wall paintings, and subtle
        gold / blue / purple LED accents. The equalizer bars and LED
-       rings pulse gently with the 116 BPM sax-and-electronic beat while
+       rings pulse gently with the 122 BPM deep-bass saxobeat while
        Room 1's sound is on (animated in frame3D via g3.eq). ---- */
     (function soundSystem(){
       var cabinet=new THREE.MeshStandardMaterial({color:0x0d0d11,roughness:0.52,metalness:0.28,envMapIntensity:0.55});
@@ -6237,8 +6271,8 @@ a.pill{text-decoration:none;color:var(--ink)}
       g3.doors.right.rotation.y=-ang;
     }
     if(g3.spin){g3.spin.rotation.y+=dt*0.5;g3.spin.rotation.x+=dt*0.22;}
-    /* Room 1 equalizer + LED rings: a gentle pulse on the 116 BPM
-       sax-and-electronic beat (ABSTRACT_BPM, the same tempo the
+    /* Room 1 equalizer + LED rings: a gentle pulse on the 122 BPM
+       deep-bass saxobeat (ABSTRACT_BPM, the same tempo the
        music scheduler plays) while that room's sound is on, a
        quiet idle glow otherwise — never a strobe */
     if(g3.eq){
