@@ -4854,20 +4854,24 @@ a.pill{text-decoration:none;color:var(--ink)}
     /* ---- Room 2 centerpiece: a reverent sculpture of a praying
        figure wearing a crown of thorns, scripture written in gold
        all over the sculpture. The kneeling, bowed figure — hands
-       pressed together in prayer — stands on a marble pedestal on
-       the open floor east of the room's center (8.7, -20.4),
-       facing west-southwest toward visitors entering from the
-       south door. It blocks nothing: the Fruits wall and its gold
-       lettering, the east and west paintings and their close-ups,
-       the bench, the chandelier overhead and the walk path (which
-       sweeps by more than 2m to the southwest) all stay clear, and
-       the Guided Walk routes around it like the other furniture.
-       It is not a Guided Walk stop — the 13 painting stops are
-       unchanged — but it stands in view during the room reveal's
-       pan to the east wall and as visitors pass it on the way to
-       the east painting. A warm ceiling spot washes over it. ---- */
+       pressed together in prayer — stands on a marble pedestal
+       back toward the room's right-hand (northeast) corner
+       (10.55, -25.15), angled southwest toward visitors entering
+       from the south door, so it is seen whole across the room
+       rather than looming beside the entry path. It blocks
+       nothing: it stands east of the Fruits wall and its gold
+       lettering, north of the east painting and clear of its
+       close-up, away from the bench and the chandelier, and
+       clear of the walk path to the north door (which passes
+       more than 1.2m to its west); the Guided Walk routes
+       around it like the other furniture. It is not a Guided
+       Walk stop — the 13 painting stops are unchanged — but it
+       stands in view as the room reveal pans from the Fruits
+       wall to the east wall, and as visitors pass it on the way
+       to the east painting and out the north door. A warm
+       ceiling spot washes over it. ---- */
     (function prayingSculpture(){
-      var SX=8.7,SZ=-20.4;
+      var SX=10.55,SZ=-25.15;
       /* Gold scripture flowing over dark bronze-stone: real verses
          (KJV wording) written line after line across a canvas
          texture that wraps around the robe, head, arms and hands,
@@ -4950,7 +4954,7 @@ a.pill{text-decoration:none;color:var(--ink)}
       var thornMat=new THREE.MeshStandardMaterial({color:0x3a2812,
         roughness:0.82,metalness:0.25,envMapIntensity:0.5});
       var sculpt=new THREE.Group();
-      sculpt.position.set(SX,0,SZ);sculpt.rotation.y=-1.12; // face the entering visitor
+      sculpt.position.set(SX,0,SZ);sculpt.rotation.y=-0.5; // angled toward the south entry door and the walk
       scene.add(sculpt);
       // round burgundy carpet with a gold ring, grounding the piece
       var carpet=new THREE.Mesh(new THREE.CircleGeometry(1.14,44),
@@ -5104,7 +5108,7 @@ a.pill{text-decoration:none;color:var(--ink)}
       /* warm ceiling spot washing down over the sculpture, with a
          visible track head, a soft cone of light and a halo */
       var spot=new THREE.SpotLight(0xffe2b0,130,15,0.44,0.75,1.6);
-      spot.position.set(7.1,4.55,-18.5);
+      spot.position.set(8.95,4.55,-23.25);
       spot.target.position.set(SX,1.45,SZ);
       scene.add(spot);scene.add(spot.target);
       var fixture=new THREE.Group();
@@ -5733,7 +5737,7 @@ a.pill{text-decoration:none;color:var(--ink)}
     {x1:3.27,x2:5.33,z1:-25.21,z2:-24.59,clear:0.3},   // Room 2 bench, before the Fruits wall
     {x1:6.97,x2:9.03,z1:-45.21,z2:-44.59,clear:0.3},   // Room 3 bench
     {x1:9.07,x2:9.73,z1:-19.93,z2:-19.27,clear:0.48},  // pedestal + flame
-    {x1:8.02,x2:9.38,z1:-21.08,z2:-19.72,clear:0.42},  // Room 2 praying sculpture on its pedestal
+    {x1:9.87,x2:11.23,z1:-25.83,z2:-24.47,clear:0.42}, // Room 2 praying sculpture on its pedestal, back-right corner
     {x1:12.34,x2:13.06,z1:-46.96,z2:-46.24,clear:0.48} // plant
   ];
   function guidedRect(o,pad){
