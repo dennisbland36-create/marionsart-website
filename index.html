@@ -1286,7 +1286,7 @@ a.pill{text-decoration:none;color:var(--ink)}
         <div class="gallery-room" id="gallery-room">
           <div class="kicker">Step inside</div>
           <div class="room-sign">The Walk-Through Gallery</div>
-          <p>Step inside a <strong>real 3D gallery</strong>: walk through the doors and down the corridor into <strong>Room 1 — Abstract Art</strong>, where Marion's <strong>five-piece rose series</strong> hangs together as the centerpiece of the main wall, with nine more of her abstract paintings around the room. Then walk the corridor on to <strong>Room 2 — Godly Pictures</strong>, her nine <strong>Fruits Of The Spirit</strong> paintings with four more Godly pictures, and <strong>Room 3 — Nature Paintings</strong>. The <strong>Guided Walk</strong> takes a quick look around each room — in Room 1 it first stands back to take in <strong>all five rose panels together as one series, from a distance</strong>, then walks to the other walls and up close to <strong>each of the nine abstracts individually</strong>; then all 13 in Room 2 (each of the nine Fruits paintings on its own, plus four more Godly pictures) and all 6 in Room 3 — standing before each painting for a <strong>3-second close-up</strong>, hands-free, each one whole and centered in its gold frame, while the <strong>sound changes room to room</strong> — a soft electronic beat with a gentle vocal line in Abstract, quiet worship piano in Godly Pictures, and <strong>birds chirping over a gentle waterfall</strong> in Nature. Drag to look around on your own, and tap any painting to see it hanging in a color-coordinated living space.</p>
+          <p>Step inside a <strong>real 3D gallery</strong>: walk through the doors and down the corridor into <strong>Room 1 — Abstract Art</strong>, where Marion's <strong>five-piece rose series</strong> hangs together as the centerpiece of the main wall, with nine more of her abstract paintings around the room. Then walk the corridor on to <strong>Room 2 — Godly Pictures</strong>, her nine <strong>Fruits Of The Spirit</strong> paintings with four more Godly pictures, and <strong>Room 3 — Nature Paintings</strong>. The <strong>Guided Walk</strong> takes a quick look around each room — in Room 1 it first stands back to take in <strong>all five rose panels together as one series, from a distance</strong>, then walks to the other walls and up close to <strong>each of the nine abstracts individually</strong>; then all 13 in Room 2 (each of the nine Fruits paintings on its own, plus four more Godly pictures) and all 6 in Room 3 — stopping before each painting and <strong>zooming in close</strong>, hands-free, each one whole and centered in its gold frame, while the <strong>sound changes room to room</strong> — a soft electronic beat with a gentle vocal line in Abstract, quiet worship piano in Godly Pictures, and <strong>birds chirping over a gentle waterfall</strong> in Nature. Drag to look around on your own, and tap any painting to see it hanging in a color-coordinated living space.</p>
           <div class="gx-facade" aria-hidden="true">
             <div class="gx-facade-sign">Marion's Art</div>
             <div class="gx-facade-tag">Faith &nbsp;•&nbsp; Love &nbsp;•&nbsp; Hope</div>
@@ -1303,7 +1303,7 @@ a.pill{text-decoration:none;color:var(--ink)}
           <div class="gx-enter-row">
             <button class="btn btn-gold tour-start" type="button" data-tour-start style="margin-top:0">Enter the Gallery — Walk In →</button>
           </div>
-          <p class="tour-how">A live 3D walk: entrance doors → corridor → Room 1 Abstract Art (rose series centerpiece) → corridor → Room 2 Godly Pictures → corridor → Room 3 Nature Paintings • The Guided Walk first shows the rose series together from a distance, then walks up to each other painting for a 3-second close-up, hands-free, with the sound changing room to room — electronic beat and vocal line in Abstract, soft worship piano in Godly Pictures, birds and a waterfall in Nature; tap ♪ Gallery Sound inside to mute • Or hold Walk Forward to stroll on your own, drag to look around, tap a painting to see it in a living space</p>
+          <p class="tour-how">A live 3D walk: entrance doors → corridor → Room 1 Abstract Art (rose series centerpiece) → corridor → Room 2 Godly Pictures → corridor → Room 3 Nature Paintings • The Guided Walk first shows the rose series together from a distance, then walks up to each other painting and zooms in close at every stop, hands-free, with the sound changing room to room — electronic beat and vocal line in Abstract, soft worship piano in Godly Pictures, birds and a waterfall in Nature; tap ♪ Gallery Sound inside to mute • Or hold Walk Forward to stroll on your own, drag to look around, tap a painting to see it in a living space</p>
           <div class="gx-rooms">
             <article class="gx-room-card">
               <div class="gx-num">1</div>
@@ -4295,22 +4295,26 @@ a.pill{text-decoration:none;color:var(--ink)}
       x.clearRect(0,0,1024,192);
       x.textAlign='center';x.textBaseline='middle';
       if(opts.track){try{x.letterSpacing='14px';}catch(e){}}
-      /* fit the whole lettering inside the canvas with margin on
-         every side — tracked capitals ("Fruits Of The Spirit") are
-         wider than the canvas at full size and clipped the F */
+      /* fit the WHOLE lettering inside the canvas with a generous
+         margin on every side — tracked capitals ("Fruits Of The
+         Spirit", spelled exactly so) are wider than the canvas at
+         full size and clipped the F. The fit target leaves ~72px
+         clear on each side for the glow, and the draw x is nudged
+         by half the letter-tracking so the trailing track space
+         cannot shift the line off center. */
       var size=opts.script?118:92,track=opts.track?14:0;
       function setFont(){
         x.font=(opts.script?size+'px "Great Vibes", "Playfair Display", Georgia, serif'
                            :'700 '+size+'px "Playfair Display", Georgia, serif');
       }
       setFont();
-      while(size>28&&x.measureText(text).width+track*(text.length-1)>928){
+      while(size>28&&x.measureText(text).width+track*text.length>880){
         size-=4;setFont();
       }
       var g=x.createLinearGradient(0,30,0,165);
       g.addColorStop(0,'#f9e58a');g.addColorStop(0.55,'#e9b923');g.addColorStop(1,'#a87a08');
-      x.shadowColor='rgba(233,185,35,.55)';x.shadowBlur=18;
-      x.fillStyle=g;x.fillText(text,512,100);
+      x.shadowColor='rgba(233,185,35,.55)';x.shadowBlur=12;
+      x.fillStyle=g;x.fillText(text,512+track/2,100);
       x.shadowBlur=0;
       if(opts.sub){
         var subSize=40;
@@ -4604,7 +4608,10 @@ a.pill{text-decoration:none;color:var(--ink)}
     addSign("Marion's Art",3.4,0,3.72,10.94,0,{script:true,sub:'FAITH  •  LOVE  •  HOPE'});
     addSign('Abstract Art',2.9,0,3.62,4.16,0,{script:true});
     addSign('Godly Pictures',2.9,5.6,3.62,-15.84,0,{script:true});
-    addSign('Fruits Of The Spirit',5.8,4.3,4.44,-27.86,0,{track:true});
+    /* 4.6m wide, centered over Jesus & the Dove: the WHOLE lettering,
+       F included, fits inside a portrait phone's view of this wall —
+       a wider sign ran off both screen edges and hid the F */
+    addSign('Fruits Of The Spirit',4.6,4.3,4.44,-27.86,0,{track:true});
     addSign('Nature Paintings',3.1,10,3.62,-35.84,0,{script:true});
     /* sconces along the corridors */
     function sconce(x,z,ry){
@@ -4804,11 +4811,15 @@ a.pill{text-decoration:none;color:var(--ink)}
       // canvas depth: linen-wrapped stretcher behind the painted surface
       var stretcher=new THREE.Mesh(new THREE.BoxGeometry(w+0.012,h+0.012,0.045),
         new THREE.MeshStandardMaterial({color:0x241a10,roughness:0.92}));
-      stretcher.position.z=0.032;stretcher.castShadow=true;g.add(stretcher);
-      // unlit true-color material: Marion's colors exactly as painted
+      stretcher.position.z=0.055;stretcher.castShadow=true;g.add(stretcher);
+      // unlit true-color material: Marion's colors exactly as painted.
+      // The canvas plane sits nearly flush with the frame's front face
+      // (z=0.08 vs frame front ~0.105), centered exactly in the frame
+      // opening, so no edge of the painting hides behind the molding
+      // at any viewing angle — the whole painting, edge to edge.
       var artMat=new THREE.MeshBasicMaterial({color:0x2a2114,transparent:true,opacity:0.25,toneMapped:false});
       var art=new THREE.Mesh(new THREE.PlaneGeometry(w,h),artMat);
-      art.position.z=0.058;
+      art.position.z=0.08;
       art.userData={kind:kind,index:index,fade:0,
         center:new THREE.Vector3(x,y,z),
         normal:normal,
@@ -4826,9 +4837,11 @@ a.pill{text-decoration:none;color:var(--ink)}
       /* layered gold molding: dark outer edge, main rail, bright inner
          bevel, and rosettes at the corners */
       /* offset = distance from the canvas edge to this rail's inner edge.
-         The bright bevel overlaps the canvas edge by a hair (no seam, no
-         gap); main rail and outer edge step outward from there, so the
-         three layers together are exactly frameT thick on every side. */
+         The bright bevel's inner edge lands exactly ON the canvas edge —
+         it never overlaps the painting, so every edge of the artwork
+         shows complete and centered with equal frame on all four sides;
+         main rail and outer edge step outward from there, so the three
+         layers together are exactly frameT thick on every side. */
       function railSet(offset,railW,depth,mat2,zoff){
         var ow=w+offset*2,oh=h+offset*2;
         [[0,oh/2+railW/2,ow+railW*2,railW],[0,-oh/2-railW/2,ow+railW*2,railW],
@@ -4839,7 +4852,7 @@ a.pill{text-decoration:none;color:var(--ink)}
       }
       railSet(frameT*0.75,frameT*0.25,0.075,bronze,0.038);        // dark outer edge
       railSet(frameT*0.22,frameT*0.53,0.105,gold,0.055);          // main gold rail
-      railSet(-0.006,frameT*0.22+0.006,0.085,goldBright,0.062);   // bright inner bevel, tight to canvas
+      railSet(0,frameT*0.22,0.085,goldBright,0.062);              // bright inner bevel, exactly at the canvas edge — no overlap, no gap
       [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(cn){
         var ros=new THREE.Mesh(new THREE.SphereGeometry(frameT*0.42,14,10),goldBright);
         ros.scale.z=0.55;
@@ -4909,48 +4922,48 @@ a.pill{text-decoration:none;color:var(--ink)}
     scene.add(roseWholeMesh);g3.paintings.push(roseWholeMesh);
     painting('rose-panel-1.jpg',348,589,0.95,1.42,-5.17,2.35,-7.86,0,'rose',0);
     painting('rose-panel-2.jpg',755,586,1.78,1.45,-3.43,2.35,-7.86,0,'rose',1);
-    painting('rose-panel-3.jpg',1258,880,2.95,2.1,-0.56,2.35,-7.86,0,'rose',2);
+    painting('rose-panel-3.jpg',768,537,2.95,2.1,-0.56,2.35,-7.86,0,'rose',2);
     painting('rose-panel-4.jpg',749,597,1.78,1.45,2.32,2.35,-7.86,0,'rose',3);
     painting('rose-panel-5.jpg',316,589,0.9,1.42,4.01,2.35,-7.86,0,'rose',4);
     // The nine other abstracts around Room 1 — east wall, south wall, west
     // wall — hung in the order the Guided Walk visits them, none overlapping
-    painting('abstract-aviator-sunglasses-city.jpg',819,1024,1.8,2.2,6.86,2.25,-4.0,-Math.PI/2,'abstract',3);
-    painting('abstract-teal-white-lily.jpg',1400,1032,2.55,2.0,6.86,2.25,-0.7,-Math.PI/2,'abstract',7);
-    painting('abstract-white-red-high-heel.jpg',810,1117,1.65,2.25,6.86,2.25,2.2,-Math.PI/2,'abstract',8);
-    painting('abstract-red-rose-gold-waves.jpg',1400,1038,3.0,2.15,4.3,2.25,3.86,Math.PI,'abstract',4);
-    painting('abstract-gold-purple-waves.jpg',1400,697,3.35,1.85,-4.3,2.25,3.86,Math.PI,'abstract',5);
+    painting('abstract-aviator-sunglasses-city.jpg',614,768,1.8,2.2,6.86,2.25,-4.0,-Math.PI/2,'abstract',3);
+    painting('abstract-teal-white-lily.jpg',768,566,2.55,2.0,6.86,2.25,-0.7,-Math.PI/2,'abstract',7);
+    painting('abstract-white-red-high-heel.jpg',557,768,1.65,2.25,6.86,2.25,2.2,-Math.PI/2,'abstract',8);
+    painting('abstract-red-rose-gold-waves.jpg',768,569,3.0,2.15,4.3,2.25,3.86,Math.PI,'abstract',4);
+    painting('abstract-gold-purple-waves.jpg',768,382,3.35,1.85,-4.3,2.25,3.86,Math.PI,'abstract',5);
     painting('abstract-modern-motion-series.jpg',713,600,2.45,2.1,-6.86,2.25,2.3,Math.PI/2,'abstract',6);
-    painting('abstract-golden-rose-constellation.jpg',819,1024,1.8,2.2,-6.86,2.25,-0.6,Math.PI/2,'abstract',2);
-    painting('abstract-dancer-constellation.jpg',819,1024,1.8,2.2,-6.86,2.25,-3.5,Math.PI/2,'abstract',1);
-    painting('abstract-turntable-constellation.jpg',819,1024,1.8,2.2,-6.86,2.25,-6.2,Math.PI/2,'abstract',0);
+    painting('abstract-golden-rose-constellation.jpg',614,768,1.8,2.2,-6.86,2.25,-0.6,Math.PI/2,'abstract',2);
+    painting('abstract-dancer-constellation.jpg',614,768,1.8,2.2,-6.86,2.25,-3.5,Math.PI/2,'abstract',1);
+    painting('abstract-turntable-constellation.jpg',614,768,1.8,2.2,-6.86,2.25,-6.2,Math.PI/2,'abstract',0);
     /* ---- ROOM 2 GODLY — nine Fruits wall on the north wall, Jesus & the
        Dove centered at top under the lettering ---- */
     var NZ=-27.86;
     painting('fruit-01-good-shepherd.jpg',341,502,0.95,1.04,1.25,3.48,NZ,0,'fruit',0);
-    painting('fruit-02-jesus-dove-figures-centered.jpg',1006,1213,1.02,1.14,4.3,3.48,NZ,0,'fruit',1);
-    painting('fruit-03-holy-spirit-dove.jpg',1236,1357,0.98,1.04,7.35,3.48,NZ,0,'fruit',2);
+    painting('fruit-02-jesus-dove-figures-centered.jpg',637,768,1.02,1.14,4.3,3.48,NZ,0,'fruit',1);
+    painting('fruit-03-holy-spirit-dove.jpg',700,768,0.98,1.04,7.35,3.48,NZ,0,'fruit',2);
     painting('fruit-04-empty-tomb.jpg',376,540,0.9,1.0,1.25,2.1,NZ,0,'fruit',3);
     painting('fruit-05-walking-on-water.jpg',561,537,1.25,0.98,4.3,2.1,NZ,0,'fruit',4);
-    painting('fruit-06-heavenly-light.jpg',1524,2020,0.9,1.0,7.35,2.1,NZ,0,'fruit',5);
+    painting('fruit-06-heavenly-light.jpg',579,768,0.9,1.0,7.35,2.1,NZ,0,'fruit',5);
     painting('fruit-07-by-the-sea.jpg',368,537,0.88,0.96,1.25,0.84,NZ,0,'fruit',6);
     painting('fruit-08-radiant-jesus-children.jpg',483,409,1.3,0.94,4.3,0.84,NZ,0,'fruit',7);
     painting('fruit-09-jesus-and-children.jpg',435,577,0.9,0.96,7.35,0.84,NZ,0,'fruit',8);
     // Four more Godly pieces — one on the east wall of Room 2, three on the west
-    painting('godly-jesus-praying-cross-dove.jpg',810,1018,1.7,2.2,11.86,2.25,-22,-Math.PI/2,'godly',3);
-    painting('godly-jesus-crown-of-thorns.jpg',819,1024,1.7,2.2,0.14,2.25,-25.3,Math.PI/2,'godly',2);
-    painting('godly-golden-gates.jpg',768,1024,1.7,2.2,0.14,2.25,-22,Math.PI/2,'godly',1);
-    painting('godly-jesus-reaching-hand.jpg',768,1024,1.7,2.2,0.14,2.25,-18.7,Math.PI/2,'godly',0);
+    painting('godly-jesus-praying-cross-dove.jpg',611,768,1.7,2.2,11.86,2.25,-22,-Math.PI/2,'godly',3);
+    painting('godly-jesus-crown-of-thorns.jpg',614,768,1.7,2.2,0.14,2.25,-25.3,Math.PI/2,'godly',2);
+    painting('godly-golden-gates.jpg',576,768,1.7,2.2,0.14,2.25,-22,Math.PI/2,'godly',1);
+    painting('godly-jesus-reaching-hand.jpg',576,768,1.7,2.2,0.14,2.25,-18.7,Math.PI/2,'godly',0);
     // Room 3 Nature — six pieces: north three, west one, and the
     // Mediterranean arch beside the autumn tree on the east wall,
     // the pair centered on that wall with a clean gap between frames
     // (Mediterranean frame spans z -41.77..-39.73, autumn tree
     // z -44.22..-42.29; south wall left clear by the doorway)
-    painting('nature-turquoise-bay-boat.jpg',819,1024,1.9,2.3,5.0,2.25,-47.86,0,'nature',0);
-    painting('nature-waterfall-pool.jpg',1024,683,2.5,1.9,8,2.25,-47.86,0,'nature',1);
-    painting('nature-garden-arch-blue-gown.jpg',819,1024,1.9,2.3,11.0,2.25,-47.86,0,'nature',2);
-    painting('nature-texas-finest-wine-grapes.jpg',937,1400,1.55,2.25,2.14,2.25,-40,Math.PI/2,'nature',3);
-    painting('nature-mediterranean-arch-sea.jpg',1215,1400,1.75,2.2,13.86,2.25,-40.75,-Math.PI/2,'nature',4);
-    painting('nature-autumn-tree-lake.jpg',1028,1400,1.65,2.25,13.86,2.25,-43.25,-Math.PI/2,'nature',5);
+    painting('nature-turquoise-bay-boat.jpg',614,768,1.9,2.3,5.0,2.25,-47.86,0,'nature',0);
+    painting('nature-waterfall-pool.jpg',768,512,2.5,1.9,8,2.25,-47.86,0,'nature',1);
+    painting('nature-garden-arch-blue-gown.jpg',614,768,1.9,2.3,11.0,2.25,-47.86,0,'nature',2);
+    painting('nature-texas-finest-wine-grapes.jpg',514,768,1.55,2.25,2.14,2.25,-40,Math.PI/2,'nature',3);
+    painting('nature-mediterranean-arch-sea.jpg',667,768,1.75,2.2,13.86,2.25,-40.75,-Math.PI/2,'nature',4);
+    painting('nature-autumn-tree-lake.jpg',564,768,1.65,2.25,13.86,2.25,-43.25,-Math.PI/2,'nature',5);
     /* ---- the walk path: position + look curves through every space ---- */
     var wp=[[0,15.6],[0,9.9],[0,7.2],[0,2.6],[-0.9,0.6],[3.6,-3.4],[5.6,-7.2],[5.6,-12],[5.6,-17.6],
             [6,-20.6],[8.8,-23.8],[10,-27.2],[10,-32],[10,-37.6],[8.4,-38.9]];
@@ -5027,12 +5040,14 @@ a.pill{text-decoration:none;color:var(--ink)}
      6 in Room 3) gets a true close-up: the camera steps back from
      the last one, turns, walks across the room around the
      benches, and steps in to stand close and centered before the
-     next — the whole painting, its gold frame and the brass
-     plaque under it filling ~86% of the stage's limiting
+     next and stops before it — then ZOOMS IN: a gentle push-in
+     over ~1.9 seconds from a wider framing (~58% of the view) to
+     the close-up, the whole painting, its gold frame and the
+     brass plaque under it filling ~86% of the stage's limiting
      dimension, centered with margin on every side, never
      cropped by the frame, walls, furniture or screen edges — and
-     stands there for a full 3-second close-up (after a short
-     settle that does not count) before walking on.
+     holds that close-up for the rest of the ~3.4-second stop
+     before walking on. (The rose series never zooms.)
      Entering a room, it pauses only briefly in the doorway for a
      quick look around the walls first. The visitor's body moves
      through the room; the FOV only eases on the stops that need
@@ -5042,7 +5057,9 @@ a.pill{text-decoration:none;color:var(--ink)}
      and hands the walk back to the visitor.
      ================================================================ */
   var GUIDED_SETTLE=0.35;      // final step-in / gaze settle on arrival (approach, not counted)
-  var GUIDED_CLOSEUP_HOLD=3.0; // full seconds standing at the closest point, painting filling the view
+  var GUIDED_CLOSEUP_HOLD=3.4; // close-up stops: total seconds stopped before the painting — zooming in, then holding the close-up
+  var GUIDED_ZOOM_DUR=1.9;     // of that stop, the gentle push-in: the painting grows in view until it fills it, whole and centered
+  var GUIDED_ZOOM_START_NDC=0.58; // framing when the stop begins, before the zoom-in (ends at GUIDED_TARGET_NDC)
   var GUIDED_TARGET_NDC=0.86;  // close-up stops: painting + gold frame + plaque span 86% of the stage's limiting dimension, centered, whole, with margin
   var GUIDED_SERIES_NDC=0.64;  // rose series stop: whole set together from a distance, room around it — not a close-up
   var GUIDED_SERIES_HOLD=4.5;  // seconds taking in the whole rose series together before walking to the other walls
@@ -5050,7 +5067,7 @@ a.pill{text-decoration:none;color:var(--ink)}
   /* THE ITINERARY — 29 stops, in this exact order. Room 1 Abstract
      (10 stops): the rose series as a whole first, together from a
      distance (no individual panel stops), then all 9 other
-     abstracts, each a 3-second close-up. Room 2 Godly (13): each
+     abstracts, each zooming in close at its stop. Room 2 Godly (13): each
      of the nine Fruits Of The Spirit paintings is its own stop,
      then the four more Godly pictures. Room 3 Nature (6): the
      north-wall three, the west-wall piece, then the east wall —
@@ -5245,6 +5262,48 @@ a.pill{text-decoration:none;color:var(--ink)}
     return{pos:pos,dist:d,meta:meta,fov:fov,
            ndc:guidedMaxNdc(meta,d,eyeY,fov)};
   }
+  /* Where a close-up stop BEGINS, before the zoom-in: standing back
+     on the same center line so the whole painting, frame and plaque
+     span ~58% of the view, then the dwell pushes in smoothly to the
+     stand pose (86%, large, complete, centered) and holds there.
+     The rose series never zooms — it stays together at a distance.
+     If furniture or a wall leaves no room to stand farther back, the
+     zoom starts from the stand point with a wider FOV instead, so
+     the painting still grows in view exactly the same way. */
+  function guidedZoomStartPose(idx,stand){
+    var meta=stand.meta;
+    if(meta.wholeSeries)return{pos:stand.pos.clone(),dist:stand.dist,fov:stand.fov};
+    var eyeY=stand.pos.y;
+    var d=guidedDistFor(meta,eyeY,stand.fov,GUIDED_ZOOM_START_NDC);
+    d=Math.min(d,stand.dist*1.55,stand.dist+1.6);
+    var room=guidedRoomOf(idx);
+    function clearAt(dd){
+      var p=meta.center.clone().add(meta.normal.clone().multiplyScalar(dd));
+      p.y=eyeY;
+      if(!guidedInsideRoom(p,room,0.25))return false;
+      for(var i=0;i<GUIDED_OBSTACLES.length;i++)
+        if(guidedPointInRect(p,guidedRect(GUIDED_OBSTACLES[i],0.08)))return false;
+      return true;
+    }
+    while(d>stand.dist*1.06&&!clearAt(d))d-=0.08;
+    if(d<=stand.dist*1.06||!clearAt(d)){
+      // no room to stand back: zoom by lens from the stand point
+      var fov=Math.min(stand.fov+24,
+        guidedFovForDist(meta,eyeY,stand.dist,GUIDED_ZOOM_START_NDC));
+      return{pos:stand.pos.clone(),dist:stand.dist,fov:Math.max(fov,stand.fov)};
+    }
+    var pos=meta.center.clone().add(meta.normal.clone().multiplyScalar(d));
+    pos.y=eyeY;
+    /* Where a bench or wall shortened the stand-back (or a wide
+       painting on a portrait phone), widen the lens a little at the
+       start so the push-in still grows the painting by a clearly
+       visible amount, ending at the same close-up either way. */
+    var startFov=stand.fov;
+    if(guidedMaxNdc(meta,d,eyeY,stand.fov)>0.66)
+      startFov=Math.max(stand.fov,Math.min(stand.fov+24,96,
+        guidedFovForDist(meta,eyeY,d,0.62)));
+    return{pos:pos,dist:d,fov:startFov};
+  }
   /* Furniture the walk steps around, never through: the three benches,
      the pedestal sculpture and the plant, each with a little clearance. */
   var GUIDED_OBSTACLES=[
@@ -5350,13 +5409,16 @@ a.pill{text-decoration:none;color:var(--ink)}
     // the rose series is taken in from a distance: walk straight to
     // the stand-back point, with no final step in close
     if(meta.wholeSeries)return{pos:stand.pos.clone(),stand:stand};
-    var ahead=stand.pos.clone().add(meta.normal.clone().multiplyScalar(0.82));
-    ahead.y=stand.pos.y+(GUIDED_EYE-stand.pos.y)*0.38;
-    if(!guidedBlocked(ahead,stand.pos,0.04))
-      return{pos:ahead,stand:stand};
+    // stop first at the zoom-start point, a step back from the
+    // close-up, so the dwell can push in from there
+    var zoom=guidedZoomStartPose(idx,stand);
+    var ahead=zoom.pos.clone().add(meta.normal.clone().multiplyScalar(0.55));
+    ahead.y=zoom.pos.y+(GUIDED_EYE-zoom.pos.y)*0.38;
+    if(!guidedBlocked(ahead,zoom.pos,0.04))
+      return{pos:ahead,stand:stand,zoom:zoom};
     var right=guidedWallRight(meta);
-    var side=(fromPos.clone().sub(stand.pos).dot(right)>=0)?1:-1;
-    return{pos:stand.pos.clone().add(right.multiplyScalar(side*1.78)),stand:stand};
+    var side=(fromPos.clone().sub(zoom.pos).dot(right)>=0)?1:-1;
+    return{pos:zoom.pos.clone().add(right.multiplyScalar(side*1.78)),stand:stand,zoom:zoom};
   }
   /* Stepping back from the painting we have been standing before —
      straight back when clear, sideways along the wall when a bench
@@ -5617,8 +5679,8 @@ a.pill{text-decoration:none;color:var(--ink)}
     document.getElementById('guidedTitle').textContent=GUIDED_REVEALS[room].name;
     document.getElementById('guidedVerse').style.display='none';
     document.getElementById('guidedDesc').textContent=room===1?
-      'First we stand back and take in the five-piece rose series together as one work — then we walk to the other walls and up close to each of the nine abstract paintings, a 3-second close-up each, whole in its gold frame.':
-      'Now we walk up close to every painting in this room, one at a time — '+info.roomTotal+' stops, each one a 3-second close-up, whole in its gold frame.';
+      'First we stand back and take in the five-piece rose series together as one work — then we walk to the other walls and up close to each of the nine abstract paintings, zooming in close at each one, whole in its gold frame.':
+      'Now we walk up close to every painting in this room, one at a time — '+info.roomTotal+' stops, zooming in close at each one, whole in its gold frame.';
   }
   function guidedStartLeg(){
     var gd=g3.guided;if(!gd)return;
@@ -5668,12 +5730,13 @@ a.pill{text-decoration:none;color:var(--ink)}
                  from:vantage,to:drift,looks:rv.looks.map(v3),
                  fovFrom:guidedBaseFov(),fovTo:guidedBaseFov()});
       var ap=guidedApproachPoint(idx,drift);
+      var zoom1=ap.zoom||guidedZoomStartPose(idx,stand);
       var pts2=[drift.clone()];
       guidedRoute(drift,ap.pos).forEach(function(p){pts2.push(p);});
-      pts2.push(ap.pos);pts2.push(stand.pos);
+      pts2.push(ap.pos);pts2.push(zoom1.pos);
       legs.push(guidedWalkLeg(pts2,{
-        speed:1.5,minDur:1.8,fovFrom:guidedBaseFov(),fovTo:stand.fov,
-        targetCenter:meta.center.clone(),standPos:stand.pos}));
+        speed:1.5,minDur:1.8,fovFrom:guidedBaseFov(),fovTo:zoom1.fov,
+        targetCenter:meta.center.clone(),standPos:zoom1.pos}));
       return legs;
     }
     var points=[startPos],routeFrom=startPos;
@@ -5691,12 +5754,13 @@ a.pill{text-decoration:none;color:var(--ink)}
       points.push(drift2);routeFrom=drift2;
     }
     var ap2=guidedApproachPoint(idx,routeFrom);
+    var zoom2=ap2.zoom||guidedZoomStartPose(idx,stand);
     guidedRoute(routeFrom,ap2.pos).forEach(function(p){points.push(p);});
-    points.push(ap2.pos);points.push(stand.pos);
+    points.push(ap2.pos);points.push(zoom2.pos);
     legs.push(guidedWalkLeg(points,{
       speed:(fromRoom!==toRoom?1.7:1.42),minDur:1.9,maxDur:11,
-      fovTo:stand.fov,
-      targetCenter:meta.center.clone(),standPos:stand.pos,
+      fovTo:zoom2.fov,
+      targetCenter:meta.center.clone(),standPos:zoom2.pos,
       prevCenter:prevCenter}));
     return legs;
   }
@@ -5813,7 +5877,7 @@ a.pill{text-decoration:none;color:var(--ink)}
           gd.dwellFrom=g3.camPos.clone();
           gd.dwellLookFrom=g3.camLook.clone();
           gd.dwellAspect=g3.camera.aspect;
-          guidedPlaque(gd.idx,GUIDED_ITINERARY[gd.idx].kind==='roseSeries'?'The whole rose series together, from a distance — take it in. Then we walk to the other walls.':'Close-up for 3 seconds — take a good look. Then we walk to the next painting.');
+          guidedPlaque(gd.idx,GUIDED_ITINERARY[gd.idx].kind==='roseSeries'?'The whole rose series together, from a distance — take it in. Then we walk to the other walls.':'Zooming in close — take a good look. Then we walk to the next painting.');
         }
       }
     }else if(gd.phase==='finish'){ // step back to take in the whole room
@@ -5824,29 +5888,46 @@ a.pill{text-decoration:none;color:var(--ink)}
       g3.camera.fov+=(guidedBaseFov()-g3.camera.fov)*Math.min(1,dt*2.2);
       g3.camera.updateProjectionMatrix();
       moving=gd.paused?0:0.9*Math.sin(Math.PI*fk);
-    }else{ // dwell: standing still before the painting, whole and
-            // centered in its gold frame, with only the faintest
-            // natural sway — no zooming, just looking
+    }else{ // dwell: stopped before the painting, it ZOOMS IN — a
+            // gentle push-in from the wider framing where the stop
+            // began (~58% of the view) to the close-up (~86%, the
+            // whole painting, frame and plaque large, complete and
+            // centered, never cropped) — then holds there for the
+            // rest of the stop. The rose series does not zoom: it
+            // stays together at a distance for its full hold.
       var meta=g3.paintings[guidedMesh(gd.idx)].userData;
       var stand=guidedStandPose(gd.idx);
-      g3.camera.fov=stand.fov;g3.camera.updateProjectionMatrix();
+      var zoom=guidedZoomStartPose(gd.idx,stand);
       var swayT=performance.now()/1000;
       var right=guidedWallRight(meta);
       var pos2=stand.pos.clone()
         .add(right.multiplyScalar(Math.sin(swayT*0.42)*0.006));
       pos2.y+=Math.sin(swayT*0.57)*0.004;
-      // a short settle as the last step lands, then the full hold:
-      // 4.5 seconds taking in the rose series together from a
-      // distance, or a full 3-second close-up at the closest point
-      // with the painting filling the view — the approach and
-      // settle do not count toward the hold
-      var settle=guidedSmooth(0,GUIDED_SETTLE,gd.elapsed);
-      g3.camPos=(gd.dwellFrom||pos2).clone().lerp(pos2,settle);
-      g3.camLook=(gd.dwellLookFrom||meta.center).clone()
-        .lerp(meta.center,settle);
-      moving=0;
-      if(!gd.paused&&!gd.finished&&
-         gd.elapsed>=GUIDED_SETTLE+guidedHold(gd.idx))guidedStep(1);
+      if(meta.wholeSeries){
+        g3.camera.fov=stand.fov;g3.camera.updateProjectionMatrix();
+        var settle=guidedSmooth(0,GUIDED_SETTLE,gd.elapsed);
+        g3.camPos=(gd.dwellFrom||pos2).clone().lerp(pos2,settle);
+        g3.camLook=(gd.dwellLookFrom||meta.center).clone()
+          .lerp(meta.center,settle);
+        moving=0;
+        if(!gd.paused&&!gd.finished&&
+           gd.elapsed>=GUIDED_SETTLE+guidedHold(gd.idx))guidedStep(1);
+      }else{
+        // push-in over GUIDED_ZOOM_DUR with an ease at both ends,
+        // gaze locked on the painting's center the whole way, then
+        // hold the close-up until the stop's total time is up
+        var zk=guidedEase(Math.min(1,gd.elapsed/GUIDED_ZOOM_DUR));
+        g3.camera.fov=zoom.fov+(stand.fov-zoom.fov)*zk;
+        g3.camera.updateProjectionMatrix();
+        var fromPos=gd.dwellFrom||zoom.pos;
+        g3.camPos=fromPos.clone().lerp(pos2,zk);
+        var lookK=guidedSmooth(0,GUIDED_SETTLE,gd.elapsed);
+        g3.camLook=(gd.dwellLookFrom||meta.center).clone()
+          .lerp(meta.center,lookK);
+        moving=gd.paused?0:0.35*Math.sin(Math.PI*Math.min(1,gd.elapsed/GUIDED_ZOOM_DUR));
+        if(!gd.paused&&!gd.finished&&
+           gd.elapsed>=guidedHold(gd.idx))guidedStep(1);
+      }
     }
     g3.t=nearestPathU(g3.camPos);
     return moving;
@@ -6062,7 +6143,7 @@ a.pill{text-decoration:none;color:var(--ink)}
       g3.guided.paused=!g3.guided.paused;
       document.getElementById('guidedState').textContent=g3.guided.paused?
         'Paused — take all the time you like with this painting.':
-        (g3.guided.phase==='dwell'?(GUIDED_ITINERARY[g3.guided.idx].kind==='roseSeries'?'The whole rose series together, from a distance — take it in. Then we walk to the other walls.':'Close-up for 3 seconds — take a good look. Then we walk to the next painting.'):
+        (g3.guided.phase==='dwell'?(GUIDED_ITINERARY[g3.guided.idx].kind==='roseSeries'?'The whole rose series together, from a distance — take it in. Then we walk to the other walls.':'Zooming in close — take a good look. Then we walk to the next painting.'):
          g3.guided.phase==='reveal'?(GUIDED_ITINERARY[g3.guided.idx].room===1?'A quick look around the room — then the rose series together, from a distance.':'A quick look around the room — then we walk up to each painting, one at a time.'):
          guidedApproachText(g3.guided.idx));
       guidedButtons();
