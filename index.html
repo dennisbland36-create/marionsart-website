@@ -1286,7 +1286,7 @@ a.pill{text-decoration:none;color:var(--ink)}
         <div class="gallery-room" id="gallery-room">
           <div class="kicker">Step inside</div>
           <div class="room-sign">The Walk-Through Gallery</div>
-          <p>Step inside a <strong>real 3D gallery</strong>: walk through the doors and down the corridor into <strong>Room 1 — Abstract Art</strong>, where Marion's <strong>five-piece rose series</strong> hangs together as the centerpiece of the main wall, with nine more of her abstract paintings around the room. Then walk the corridor on to <strong>Room 2 — Godly Pictures</strong>, her nine <strong>Fruits Of The Spirit</strong> paintings with four more Godly pictures, and <strong>Room 3 — Nature Paintings</strong>. The <strong>Guided Walk</strong> takes a quick look around each room — in Room 1 it first stands back to take in <strong>all five rose panels together as one series, from a distance</strong>, then walks to the other walls and up close to <strong>each of the nine abstracts individually</strong>; then all 13 in Room 2 (each of the nine Fruits paintings on its own, plus four more Godly pictures) and all 6 in Room 3 — stopping before each painting and <strong>zooming in close</strong>, hands-free, each one whole and centered in its gold frame, while the <strong>sound changes room to room</strong> — a sunny tropical groove — soft marimba and steel-drum tones over a relaxed beat, with a gentle ocean breeze underneath — in Abstract, quiet worship piano in Godly Pictures, and <strong>birds chirping over a gentle waterfall</strong> in Nature. Drag to look around on your own, and tap any painting to see it hanging in a color-coordinated living space.</p>
+          <p>Step inside a <strong>real 3D gallery</strong>: walk through the doors and down the corridor into <strong>Room 1 — Abstract Art</strong>, where Marion's <strong>five-piece rose series</strong> hangs together as the centerpiece of the main wall, with nine more of her abstract paintings around the room. Then walk the corridor on to <strong>Room 2 — Godly Pictures</strong>, her nine <strong>Fruits Of The Spirit</strong> paintings with four more Godly pictures, and <strong>Room 3 — Nature Paintings</strong>. The <strong>Guided Walk</strong> takes a quick look around each room — in Room 1 it first stands back to take in <strong>all five rose panels together as one series, from a distance</strong>, then walks to the other walls and up close to <strong>each of the nine abstracts individually</strong>; then all 13 in Room 2 (each of the nine Fruits paintings on its own, plus four more Godly pictures) and all 6 in Room 3 — stopping before each painting and <strong>zooming in close</strong>, hands-free, each one whole and centered in its gold frame, while <strong>quiet worship piano and warm pads</strong> play through Abstract and Godly Pictures, then give way to <strong>birds chirping over a gentle waterfall</strong> in Nature. Drag to look around on your own, and tap any painting to see it hanging in a color-coordinated living space.</p>
           <div class="gx-facade" aria-hidden="true">
             <div class="gx-facade-sign">Marion's Art</div>
             <div class="gx-facade-tag">Faith &nbsp;•&nbsp; Love &nbsp;•&nbsp; Hope</div>
@@ -1303,7 +1303,7 @@ a.pill{text-decoration:none;color:var(--ink)}
           <div class="gx-enter-row">
             <button class="btn btn-gold tour-start" type="button" data-tour-start style="margin-top:0">Enter the Gallery — Walk In →</button>
           </div>
-          <p class="tour-how">A live 3D walk: entrance doors → corridor → Room 1 Abstract Art (rose series centerpiece) → corridor → Room 2 Godly Pictures → corridor → Room 3 Nature Paintings • The Guided Walk first shows the rose series together from a distance, then walks up to each other painting and zooms in close at every stop, hands-free, with the sound changing room to room — a sunny tropical groove in Abstract, soft worship piano in Godly Pictures, birds and a waterfall in Nature; tap ♪ Gallery Sound inside to mute • Or hold Walk Forward to stroll on your own, drag to look around, tap a painting to see it in a living space</p>
+          <p class="tour-how">A live 3D walk: entrance doors → corridor → Room 1 Abstract Art (rose series centerpiece) → corridor → Room 2 Godly Pictures → corridor → Room 3 Nature Paintings • The Guided Walk first shows the rose series together from a distance, then walks up to each other painting and zooms in close at every stop, hands-free, with the same soft worship piano and warm pads playing through Abstract and Godly Pictures, then birds and a waterfall in Nature; tap ♪ Gallery Sound inside to mute • Or hold Walk Forward to stroll on your own, drag to look around, tap a painting to see it in a living space</p>
           <div class="gx-rooms">
             <article class="gx-room-card">
               <div class="gx-num">1</div>
@@ -1978,7 +1978,7 @@ a.pill{text-decoration:none;color:var(--ink)}
   <div class="tour-stage" id="tourStage">
     <div class="tour-top">
       <span class="tour-sign" id="tourSign">Marion's Art Gallery</span>
-      <button class="music-btn" type="button" id="musicToggle" aria-pressed="true" aria-label="Gallery sound — music changes room to room — tap to mute">♪ Gallery Sound: On</button>
+      <button class="music-btn" type="button" id="musicToggle" aria-pressed="true" aria-label="Gallery sound — soft worship music in Rooms 1 and 2 and nature sounds in Room 3 — tap to mute">♪ Gallery Sound: On</button>
       <button class="music-btn" type="button" id="tourExpand" aria-pressed="false">⛶ Expand Gallery</button>
       <button class="tour-close" type="button" id="tourClose">✕ Exit Gallery</button>
     </div>
@@ -2631,26 +2631,20 @@ a.pill{text-decoration:none;color:var(--ink)}
   });
 
   /* ================================================================
-     GALLERY SOUND — the music changes room to room, all synthesized
-     in the browser. No recordings, no external audio files, so it
-     works in the exported single file exactly as here.
-       Room 1 Abstract: a sunny tropical groove (112 BPM
-         tropical house in C major — a soft kick, gentle shaker
-         and conga-style taps, warm round bass and airy pads)
-         under a simple marimba pluck melody with steel-drum
-         sparkle answering off the beat, a slow ocean-wave wash
-         underneath and now and then a soft distant bird chirp.
-         Deliberately simple and pleasant: no harsh lead, lots
-         of space between the notes.
-       Room 2 Godly: soft worship-style instrumental — slow piano
-         arpeggios and melody over warm pads (synthesized piano).
+     GALLERY SOUND — synthesized in the browser. No recordings and
+     no external audio files, so it works in the exported single
+     file exactly as here.
+       Rooms 1 Abstract and 2 Godly: the same soft worship-style
+         instrumental — slow piano arpeggios and melody over warm
+         pads (synthesized piano).
        Room 3 Nature: birds chirping over a soft waterfall — one
          continuous stereo bed of pink/brown noise looped
          seamlessly, with occasional soft chirps and trills.
-     Each room has its own bus into the master; entering a room
-     (Guided Walk, Skip, map jump, corridor, free stroll) cross-
-     fades the buses over ~2.4 seconds, so the sound melts from
-     one room into the next with no cut. The entrance is quiet.
+     Rooms 1 and 2 share one worship bus and one continuous chord
+     sequence, so walking between them does not restart the music,
+     crossfade it, or change its volume. Entering Nature (or the
+     quiet entrance) crossfades the buses over ~2.4 seconds, so
+     the sound melts from one place into the next with no cut.
      Smoothness: every note and chirp is scheduled on the audio
      clock a full 2.5 seconds ahead (lookahead scheduling), so a
      busy 3D frame never reaches the listener; if a stall ever
@@ -2661,11 +2655,16 @@ a.pill{text-decoration:none;color:var(--ink)}
      ================================================================ */
   var music={ctx:null,master:null,birdSeats:null,timer:null,
              playing:false,muted:false,nextBird:0,stopToken:0,voices:[],
-             room:0,buses:null,busLevel:{1:0.85,2:0.9,3:1.0},
+             room:0,buses:null,busLevel:{2:0.9,3:1.0}, // bus 2 is shared by Rooms 1 and 2
              echoSend:null,noiseBuf:null,
-             nextStep:0,step:0,bar:0,nextChord:0,chordIdx:0};
-  var NATURE_LOOKAHEAD=2.5; // schedule bird phrases this far ahead
+             nextChord:0,chordIdx:0};
+  var MUSIC_LOOKAHEAD=2.5; // schedule notes and bird phrases this far ahead
   function natureRand(a,b){return a+Math.random()*(b-a);}
+  /* Rooms 1 and 2 intentionally return the same bus: one shared
+     worship stream, not two copies that could drift or restart. */
+  function musicBusForRoom(room){
+    return (room===1||room===2)?2:(room===3?3:0);
+  }
   /* One seamless stereo noise buffer: pink noise (Paul Kellet's
      filter) warmed with a little brown noise, a different stream
      per ear for width. The last second is crossfaded into the
@@ -2712,15 +2711,16 @@ a.pill{text-decoration:none;color:var(--ink)}
       comp.threshold.value=-24;comp.knee.value=18;comp.ratio.value=2.5;
       comp.attack.value=0.01;comp.release.value=0.35;
       master.connect(comp);comp.connect(ctx.destination);
-      /* one bus per room: crossfading these gains is how the sound
-         changes room to room without a cut */
+      /* Bus 2 carries the shared worship music for Rooms 1 and 2;
+         bus 3 carries Nature. Crossfading these gains is how the
+         sound changes between worship and nature without a cut. */
       var buses={};
-      [1,2,3].forEach(function(r){
+      [2,3].forEach(function(r){
         var g=ctx.createGain();g.gain.value=0;g.connect(master);buses[r]=g;
       });
       music.buses=buses;
-      /* a shared gentle echo for the marimba line and piano; its tail
-         rings softly across a room change, gluing the crossfade */
+      /* a gentle echo for the worship piano; its tail rings softly
+         across the change into Nature, gluing the crossfade */
       var echoSend=ctx.createGain();echoSend.gain.value=1;
       var echo=ctx.createDelay(1);echo.delayTime.value=0.27;
       var echoDamp=ctx.createBiquadFilter();echoDamp.type='lowpass';
@@ -2764,28 +2764,6 @@ a.pill{text-decoration:none;color:var(--ink)}
       lfo(0.11,95,bodyFilter.frequency);
       lfo(0.09,0.011,sprayGain.gain);
       falls.start();
-      /* --- Room 1's ocean: the same seamless noise, heard as a
-         slow wave wash under the tropical groove — a warm low
-         swell that rises and falls like surf on a shore, plus a
-         faint breeze over the top. Very low in the mix, and it
-         crossfades with Room 1's bus like everything else. --- */
-      var ocean=ctx.createBufferSource();
-      ocean.buffer=music.noiseBuf;ocean.loop=true;
-      var oceanFilter=ctx.createBiquadFilter();oceanFilter.type='lowpass';
-      oceanFilter.frequency.value=460;oceanFilter.Q.value=0.3;
-      var oceanGain=ctx.createGain();oceanGain.gain.value=0.030;
-      ocean.connect(oceanFilter);oceanFilter.connect(oceanGain);
-      panned(oceanGain,-0.08,buses[1]);
-      var breezeFilter=ctx.createBiquadFilter();breezeFilter.type='bandpass';
-      breezeFilter.frequency.value=950;breezeFilter.Q.value=0.4;
-      var breezeGain=ctx.createGain();breezeGain.gain.value=0.005;
-      ocean.connect(breezeFilter);breezeFilter.connect(breezeGain);
-      panned(breezeGain,0.15,buses[1]);
-      /* waves swell and settle on a slow, uneven-feeling cycle */
-      lfo(0.07,0.016,oceanGain.gain);
-      lfo(0.05,130,oceanFilter.frequency);
-      lfo(0.09,0.0025,breezeGain.gain);
-      ocean.start(0,2.3); // a different stretch of noise than the falls
       /* --- the birds: one shared bus, five shared seats across the
          garden, and a whisper of echo so a chirp sits in open air
          near the water rather than inside the speaker --- */
@@ -2877,31 +2855,9 @@ a.pill{text-decoration:none;color:var(--ink)}
     }
   }
 
-  /* ---------- Room 1 Abstract: sunny tropical groove ---------- */
-  var ABSTRACT_BPM=112; // relaxed tropical house — the EQ/LED pulse reads this too
-  var ABSTRACT_STEP=60/ABSTRACT_BPM/4; // sixteenth notes
-  var ABSTRACT_CHORDS=[ // Cmaj7 – Am7 – Fmaj7 – G, one bar each, all sunshine
-    {root:65.41, pad:[196.00,261.63,329.63,392.00]},
-    {root:55.00, pad:[220.00,261.63,329.63,392.00]},
-    {root:87.31, pad:[174.61,261.63,349.23,440.00]},
-    {root:98.00, pad:[196.00,293.66,392.00,493.88]}];
-  /* the marimba melody, eight bars over the four-chord loop so it
-     answers itself instead of repeating flat. Simple and singable
-     on purpose: C-major pentatonic notes, mostly on the beat, with
-     rests between phrases so it never nags. Per note:
-     [frequency, start step, accent]. */
-  var ABSTRACT_MELODY=[
-    [[659.25,0,1.0],[783.99,4,0.95],[880.00,8,1.0],[783.99,12,0.9]],
-    [[880.00,0,1.0],[783.99,6,0.9],[659.25,10,0.95]],
-    [[698.46,0,1.0],[880.00,4,0.95],[1046.50,8,1.0],[880.00,12,0.9]],
-    [[783.99,0,1.0],[659.25,6,0.9],[587.33,10,0.92]],
-    [[1046.50,0,1.0],[880.00,4,0.95],[783.99,8,0.95],[659.25,12,0.9]],
-    [[659.25,0,0.95],[880.00,6,1.0],[783.99,10,0.9]],
-    [[698.46,0,1.0],[659.25,4,0.9],[587.33,8,0.92],[659.25,12,0.95]],
-    [[587.33,0,0.95],[659.25,6,0.95],[783.99,10,1.0]]];
-  /* ---------- Room 2 Godly: soft worship piano + pad ---------- */
-  var GODLY_CHORD_DUR=4.8; // slow, reverent — one chord per breath
-  var GODLY_CHORDS=[ // C – G – Am – F
+  /* ---------- Rooms 1 and 2: shared soft worship piano + pad ---------- */
+  var WORSHIP_CHORD_DUR=4.8; // slow, reverent — one chord per breath
+  var WORSHIP_CHORDS=[ // C – G – Am – F
     {root:65.41,pad:[130.81,196.00,261.63,329.63],mel:[523.25,659.25]},
     {root:98.00,pad:[146.83,196.00,246.94,293.66],mel:[587.33,493.88]},
     {root:55.00,pad:[110.00,164.81,220.00,261.63],mel:[523.25,440.00]},
@@ -2909,35 +2865,6 @@ a.pill{text-decoration:none;color:var(--ink)}
   function musicVoice(out,oscs,end){
     music.voices.push({gain:out,oscs:oscs,end:end});
     if(oscs.length)oscs[0].onended=function(){try{out.disconnect();}catch(e){}};
-  }
-  function kickNote(when,peak){
-    var ctx=music.ctx,out=ctx.createGain();out.gain.value=1;
-    out.connect(music.buses[1]);
-    var o=ctx.createOscillator();o.type='sine';
-    /* soft tropical kick: a round sine drop with a smooth tail —
-       a gentle heartbeat under the groove, no hard click and no
-       sub-bass boom */
-    o.frequency.setValueAtTime(128,when);
-    o.frequency.exponentialRampToValueAtTime(54,when+0.12);
-    var g=ctx.createGain();
-    g.gain.setValueAtTime(0,when);
-    g.gain.linearRampToValueAtTime(peak,when+0.010);
-    g.gain.exponentialRampToValueAtTime(0.0001,when+0.26);
-    o.connect(g);g.connect(out);o.start(when);o.stop(when+0.36);
-    musicVoice(out,[o],when+0.4);
-  }
-  function noiseHit(when,peak,dur,freq,type){
-    var ctx=music.ctx,out=ctx.createGain();out.gain.value=1;
-    out.connect(music.buses[1]);
-    var src=ctx.createBufferSource();src.buffer=music.noiseBuf;src.loop=true;
-    var f=ctx.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=0.8;
-    var g=ctx.createGain();
-    g.gain.setValueAtTime(0,when);
-    g.gain.linearRampToValueAtTime(peak,when+0.006);
-    g.gain.exponentialRampToValueAtTime(0.0001,when+dur);
-    src.connect(f);f.connect(g);g.connect(out);
-    src.start(when,Math.random()*3);src.stop(when+dur+0.05);
-    musicVoice(out,[src],when+dur+0.1);
   }
   function bassNote(when,freq,dur,peak,bus){
     var ctx=music.ctx,out=ctx.createGain();out.gain.value=1;out.connect(bus);
@@ -2976,119 +2903,6 @@ a.pill{text-decoration:none;color:var(--ink)}
     });
     musicVoice(out,oscs,when+dur+0.1);
   }
-  /* one marimba pluck, the Room 1 lead: a bright sine fundamental
-     with a soft octave and the marimba's characteristic high
-     partial that fades almost at once, so each note is a warm
-     wooden "tok" that rings and decays — never sustained, never
-     harsh. A little echo lets it float over the groove. */
-  function marimbaNote(when,freq,peak){
-    var ctx=music.ctx,out=ctx.createGain();out.gain.value=1;
-    out.connect(music.buses[1]);
-    var send=ctx.createGain();send.gain.value=0.16;
-    out.connect(send);send.connect(music.echoSend);
-    var f=ctx.createBiquadFilter();f.type='lowpass';
-    f.frequency.value=3000;f.Q.value=0.3;f.connect(out);
-    var oscs=[];
-    [[1,1,1.15],[2,0.16,0.45],[3.92,0.09,0.16]].forEach(function(part){
-      var o=ctx.createOscillator();o.type='sine';
-      o.frequency.value=freq*part[0];
-      var g=ctx.createGain();
-      g.gain.setValueAtTime(0,when);
-      g.gain.linearRampToValueAtTime(peak*part[1],when+0.004);
-      g.gain.exponentialRampToValueAtTime(0.0001,when+part[2]);
-      o.connect(g);g.connect(f);o.start(when);o.stop(when+part[2]+0.05);
-      oscs.push(o);
-    });
-    musicVoice(out,oscs,when+1.25);
-  }
-  /* one steel-drum tone answering off the beat: a sine fundamental
-     with the steel pan's slightly inharmonic overtones, all
-     decaying gently — bright island sparkle, kept soft and low
-     in the mix so it glitters instead of pinging. */
-  function steelNote(when,freq,peak){
-    var ctx=music.ctx,out=ctx.createGain();out.gain.value=1;
-    out.connect(music.buses[1]);
-    var send=ctx.createGain();send.gain.value=0.22;
-    out.connect(send);send.connect(music.echoSend);
-    var f=ctx.createBiquadFilter();f.type='lowpass';
-    f.frequency.value=4200;f.Q.value=0.3;f.connect(out);
-    var oscs=[];
-    [[1,1,1.4],[2.02,0.32,0.8],[2.94,0.13,0.4],[4.2,0.05,0.18]]
-    .forEach(function(part){
-      var o=ctx.createOscillator();o.type='sine';
-      o.frequency.value=freq*part[0];
-      var g=ctx.createGain();
-      g.gain.setValueAtTime(0,when);
-      g.gain.linearRampToValueAtTime(peak*part[1],when+0.005);
-      g.gain.exponentialRampToValueAtTime(0.0001,when+part[2]);
-      o.connect(g);g.connect(f);o.start(when);o.stop(when+part[2]+0.05);
-      oscs.push(o);
-    });
-    musicVoice(out,oscs,when+1.5);
-  }
-  /* one soft conga-style tap: a sine tone dropping in pitch as it
-     decays, the way a hand drum speaks — warm percussion with no
-     noise burst and no edge. */
-  function congaNote(when,freq,peak){
-    var ctx=music.ctx,out=ctx.createGain();out.gain.value=1;
-    out.connect(music.buses[1]);
-    var f=ctx.createBiquadFilter();f.type='lowpass';
-    f.frequency.value=900;f.Q.value=0.4;f.connect(out);
-    var o=ctx.createOscillator();o.type='sine';
-    o.frequency.setValueAtTime(freq*1.35,when);
-    o.frequency.exponentialRampToValueAtTime(freq,when+0.07);
-    var g=ctx.createGain();
-    g.gain.setValueAtTime(0,when);
-    g.gain.linearRampToValueAtTime(peak,when+0.006);
-    g.gain.exponentialRampToValueAtTime(0.0001,when+0.20);
-    o.connect(g);g.connect(f);o.start(when);o.stop(when+0.26);
-    musicVoice(out,[o],when+0.3);
-  }
-  /* now and then, a soft distant bird over the ocean wash — two
-     gentle sine chirps, far away and quiet, into Room 1's bus */
-  function tropicalChirp(when){
-    var ctx=music.ctx,out=ctx.createGain();out.gain.value=1;
-    out.connect(music.buses[1]);
-    var send=ctx.createGain();send.gain.value=0.35;
-    out.connect(send);send.connect(music.echoSend);
-    var oscs=[];
-    [[0,3100,3700],[0.24,3400,3000]].forEach(function(syl){
-      var t=when+syl[0],dur=0.16;
-      var o=ctx.createOscillator();o.type='sine';
-      o.frequency.setValueAtTime(syl[1],t);
-      o.frequency.exponentialRampToValueAtTime(syl[2],t+dur*0.85);
-      var g=ctx.createGain();
-      g.gain.setValueAtTime(0,t);
-      g.gain.linearRampToValueAtTime(0.011,t+0.03);
-      g.gain.linearRampToValueAtTime(0,t+dur);
-      o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+0.05);
-      oscs.push(o);
-    });
-    musicVoice(out,oscs,when+0.55);
-  }
-  /* one warm bass note for Room 1: a round sine fundamental with a
-     quiet triangle octave so the line still reads on a phone
-     speaker, through a gentle lowpass — supportive and sunny,
-     never a deep sub rumble. */
-  function tropicalBassNote(when,freq,dur,peak){
-    var ctx=music.ctx,out=ctx.createGain();out.gain.value=1;
-    out.connect(music.buses[1]);
-    var f=ctx.createBiquadFilter();f.type='lowpass';
-    f.frequency.value=650;f.Q.value=0.3;f.connect(out);
-    var oscs=[];
-    [['sine',1,1],['triangle',2,0.26]].forEach(function(part){
-      var o=ctx.createOscillator();o.type=part[0];
-      o.frequency.value=freq*part[1];
-      var g=ctx.createGain();
-      g.gain.setValueAtTime(0,when);
-      g.gain.linearRampToValueAtTime(peak*part[2],when+0.015);
-      g.gain.setValueAtTime(peak*part[2],when+Math.max(0.03,dur-0.10));
-      g.gain.linearRampToValueAtTime(0,when+dur);
-      o.connect(g);g.connect(f);o.start(when);o.stop(when+dur+0.05);
-      oscs.push(o);
-    });
-    musicVoice(out,oscs,when+dur+0.1);
-  }
   /* one soft piano note: fundamental + fading harmonics, long decay */
   function pianoNote(when,freq,dur,peak){
     var ctx=music.ctx,out=ctx.createGain();out.gain.value=1;
@@ -3110,70 +2924,45 @@ a.pill{text-decoration:none;color:var(--ink)}
     });
     musicVoice(out,oscs,when+dur+0.1);
   }
-  function abstractStep(when,step,bar){
-    /* the tropical groove, one 16-step bar at 112 BPM. Kept
-       deliberately simple and pleasant: a soft kick on every
-       beat, a gentle shaker breathing through the bar, warm
-       conga taps in the gaps, round bass bouncing root to fifth,
-       an airy pad, steel-drum sparkle off the beat and the
-       marimba melody floating over the top — with the ocean
-       wash underneath it all. No claps, no harsh hats, no lead
-       that shouts. */
-    var chord=ABSTRACT_CHORDS[bar%4];
-    if(step%4===0)kickNote(when,step===0?0.105:0.095); // soft, sunny heartbeat
-    /* gentle shaker on every 16th, accented on the beat and
-       barely-there between, so it sways instead of hissing */
-    noiseHit(when,[0.0075,0.0032,0.005,0.0032][step%4],0.04,8500,'highpass');
-    /* warm conga taps in the spaces between beats */
-    var conga={3:220.00,6:261.63,11:196.00,14:293.66}[step];
-    if(conga)congaNote(when,conga,0.018);
-    /* round bass: root on the beat, a fifth answering, root
-       again, then a soft octave bounce into the next bar */
-    if(step===0)tropicalBassNote(when,chord.root,0.50,0.085);
-    if(step===6)tropicalBassNote(when,chord.root*1.5,0.32,0.058);
-    if(step===8)tropicalBassNote(when,chord.root,0.45,0.075);
-    if(step===14)tropicalBassNote(when,chord.root*2,0.28,0.046);
-    if(step===0)padChord(when,chord.pad,2.5,0.0075,music.buses[1],1350);
-    /* steel-drum sparkle on the offbeats, walking up the chord
-       and rotating each bar so it never repeats flat */
-    if(step%4===2){
-      var idx=((step-2)/4+bar)%4;
-      steelNote(when,chord.pad[idx]*2,0.016);
-    }
-    ABSTRACT_MELODY[bar%8].forEach(function(note){
-      if(note[1]===step)marimbaNote(when,note[0],0.052*note[2]);
-    });
-    /* a soft distant bird now and then, over the ocean wash */
-    if(bar%8===5&&step===12)tropicalChirp(when+0.1);
-  }
-  function godlyChord(when,idx){
-    var chord=GODLY_CHORDS[idx%4];
-    padChord(when,chord.pad,GODLY_CHORD_DUR+0.7,0.022,music.buses[2],850);
-    bassNote(when,chord.root,GODLY_CHORD_DUR*0.9,0.050,music.buses[2]);
+  function worshipChord(when,idx){
+    var chord=WORSHIP_CHORDS[idx%4];
+    padChord(when,chord.pad,WORSHIP_CHORD_DUR+0.7,0.022,music.buses[2],850);
+    bassNote(when,chord.root,WORSHIP_CHORD_DUR*0.9,0.050,music.buses[2]);
     [0,1.2,2.4,3.6].forEach(function(off,i){ // slow piano arpeggio
       pianoNote(when+off,chord.pad[1+(i%3)]*2,2.8,0.034);
     });
     pianoNote(when+0.6,chord.mel[0],3.0,0.044);  // worship melody, sparse
     pianoNote(when+3.0,chord.mel[1],2.6,0.040);
   }
-  /* Crossfade to a room's sound (0 = entrance/corridor quiet).
+  /* Move the sound to a room (0 = entrance/corridor quiet).
      Called on every room entry — Guided Walk, Skip, map jump,
-     corridor walk and free stroll alike. */
+     corridor walk and free stroll alike. Rooms 1 and 2 share the
+     worship bus and chord sequence, so moving between them leaves
+     both the gain and the scheduler untouched: the same music
+     simply keeps playing. Other moves crossfade over ~2.4 seconds
+     and start the incoming pattern clean, just ahead. */
   function setGalleryRoom(room){
-    if(music.room===room)return;
+    var previousRoom=music.room;
+    if(previousRoom===room)return;
     music.room=room;
     if(!music.ctx||!music.buses)return;
     var now=music.ctx.currentTime;
-    [1,2,3].forEach(function(r){
-      var g=music.buses[r].gain;
-      g.cancelScheduledValues(now);
-      g.setValueAtTime(g.value,now);
-      g.linearRampToValueAtTime(r===room?music.busLevel[r]:0,now+2.4);
-    });
-    if(music.playing){ // the new room's pattern starts clean, just ahead
-      music.nextStep=now+0.15;music.step=0;music.bar=0;
-      music.nextChord=now+0.15;music.chordIdx=0;
-      if(room===3)music.nextBird=Math.max(music.nextBird,now+0.6);
+    var previousBus=musicBusForRoom(previousRoom);
+    var activeBus=musicBusForRoom(room);
+    if(previousBus!==activeBus){
+      [2,3].forEach(function(r){
+        var g=music.buses[r].gain;
+        g.cancelScheduledValues(now);
+        g.setValueAtTime(g.value,now);
+        g.linearRampToValueAtTime(r===activeBus?music.busLevel[r]:0,now+2.4);
+      });
+    }
+    if(music.playing){
+      var staysWithWorship=(previousBus===2&&activeBus===2);
+      if(!staysWithWorship){
+        music.nextChord=now+0.15;music.chordIdx=0;
+        if(room===3)music.nextBird=Math.max(music.nextBird,now+0.6);
+      }
       musicSchedule();
     }
   }
@@ -3187,7 +2976,7 @@ a.pill{text-decoration:none;color:var(--ink)}
        frame or two never reaches the listener at all. */
     if(music.room===3){
       if(music.nextBird<now+0.08)music.nextBird=now+natureRand(0.5,1.4);
-      while(music.nextBird<now+NATURE_LOOKAHEAD){
+      while(music.nextBird<now+MUSIC_LOOKAHEAD){
         birdPhrase(music.nextBird);
         /* a natural pause between birds — usually a few seconds,
            now and then a longer quiet stretch by the water */
@@ -3195,22 +2984,13 @@ a.pill{text-decoration:none;color:var(--ink)}
         if(Math.random()<0.18)gap+=natureRand(4,8);
         music.nextBird+=gap;
       }
-    }else if(music.room===1){
-      if(music.nextStep<now+0.08){
-        music.nextStep=now+0.12;music.step=0;music.bar=0;
-      }
-      while(music.nextStep<now+NATURE_LOOKAHEAD){
-        abstractStep(music.nextStep,music.step,music.bar);
-        music.nextStep+=ABSTRACT_STEP;music.step++;
-        if(music.step>=16){music.step=0;music.bar++;}
-      }
-    }else if(music.room===2){
+    }else if(music.room===1||music.room===2){
       if(music.nextChord<now+0.08){
         music.nextChord=now+0.12;music.chordIdx=0;
       }
-      while(music.nextChord<now+NATURE_LOOKAHEAD){
-        godlyChord(music.nextChord,music.chordIdx);
-        music.nextChord+=GODLY_CHORD_DUR;music.chordIdx++;
+      while(music.nextChord<now+MUSIC_LOOKAHEAD){
+        worshipChord(music.nextChord,music.chordIdx);
+        music.nextChord+=WORSHIP_CHORD_DUR;music.chordIdx++;
       }
     }
     music.voices=music.voices.filter(function(v){return v.end>now;});
@@ -3221,7 +3001,7 @@ a.pill{text-decoration:none;color:var(--ink)}
     b.setAttribute('aria-pressed',music.muted?'false':'true');
     b.setAttribute('aria-label',music.muted
       ?'Gallery sound is off — tap to hear the music in each room'
-      :'Gallery sound — music changes room to room — tap to mute');
+      :'Gallery sound — soft worship music in Rooms 1 and 2 and nature sounds in Room 3 — tap to mute');
   }
   function startMusic(){
     if(music.muted||music.playing)return;
@@ -3231,14 +3011,14 @@ a.pill{text-decoration:none;color:var(--ink)}
     if(ctx.state==='suspended')ctx.resume();
     music.playing=true;
     music.nextBird=ctx.currentTime+natureRand(1.0,2.0);
-    music.nextStep=ctx.currentTime+0.2;music.step=0;music.bar=0;
     music.nextChord=ctx.currentTime+0.2;music.chordIdx=0;
-    [1,2,3].forEach(function(r){
+    var activeBus=musicBusForRoom(music.room);
+    [2,3].forEach(function(r){
       var g=music.buses[r].gain;
       g.cancelScheduledValues(ctx.currentTime);
       g.setValueAtTime(g.value,ctx.currentTime);
       g.linearRampToValueAtTime(
-        r===music.room?music.busLevel[r]:0,ctx.currentTime+1.6);
+        r===activeBus?music.busLevel[r]:0,ctx.currentTime+1.6);
     });
     music.master.gain.cancelScheduledValues(ctx.currentTime);
     music.master.gain.setValueAtTime(music.master.gain.value,ctx.currentTime);
@@ -3423,7 +3203,7 @@ a.pill{text-decoration:none;color:var(--ink)}
     var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(reduced||!corridorInfo[target]){if(target==='painting')showTour(0);else gxShow(target);return;}
     cancelCorridor();
-    setGalleryRoom({entrance:0,abstract:1,wall:2,painting:2,nature:3}[target]||0); // crossfade down the corridor
+    setGalleryRoom({entrance:0,abstract:1,wall:2,painting:2,nature:3}[target]||0); // sound follows down the corridor
     corridorTarget=target;
     gxView='corridor';
     Object.keys(gxViews).forEach(function(k){document.getElementById(gxViews[k]).hidden=true;});
@@ -4834,16 +4614,16 @@ a.pill{text-decoration:none;color:var(--ink)}
       contactShadow(2.7,1.25,x,z,0.8);
     }
     bench(-0.6,-4.4,0);bench(4.3,-24.9,0);bench(8,-44.9,0);
-    /* ---- Room 1 sound system: an electronic vibe for the Abstract
-       room, kept low and against the walls so it never blocks a
-       painting, the rose series, a close-up or the walk path.
-       A low sound wall under the rose series (speaker cabinets,
-       subwoofers and a DJ console with equalizer bars, all below
-       the frames' bottom edge), two slim speaker towers flanking
-       the entry door clear of the south-wall paintings, and subtle
-       gold / blue / purple LED accents. The equalizer bars and LED
-       rings pulse gently with the 112 BPM tropical groove while
-       Room 1's sound is on (animated in frame3D via g3.eq). ---- */
+    /* ---- Room 1 sound system, kept low and against the walls so
+       it never blocks a painting, the rose series, a close-up or
+       the walk path. A low sound wall under the rose series
+       (speaker cabinets, subwoofers and a console with equalizer
+       bars, all below the frames' bottom edge), two slim speaker
+       towers flanking the entry door clear of the south-wall
+       paintings, and subtle gold / blue / purple LED accents. The
+       equalizer bars and LED rings breathe in a slow, gentle glow
+       with the worship music while Room 1's sound is on (animated
+       in frame3D via g3.eq). ---- */
     (function soundSystem(){
       var cabinet=new THREE.MeshStandardMaterial({color:0x0d0d11,roughness:0.52,metalness:0.28,envMapIntensity:0.55});
       var baffle=new THREE.MeshStandardMaterial({color:0x17171e,roughness:0.72,metalness:0.12,envMapIntensity:0.3});
@@ -6031,7 +5811,7 @@ a.pill{text-decoration:none;color:var(--ink)}
     var gd=g3.guided;if(!gd)return;
     idx=Math.max(0,Math.min(GUIDED_ITINERARY.length-1,idx));
     var fromRoom=cameraRoomGuess(),toRoom=guidedRoomOf(idx);
-    setGalleryRoom(toRoom); // sound crossfades as the walk heads there
+    setGalleryRoom(toRoom); // sound follows as the walk heads there
     var legs=guidedBuildLegs(idx,{fromStart:!!fromStart,reveal:true});
     gd.idx=idx;gd.finished=false;gd.legs=legs;gd.legIdx=0;
     guidedStartLeg();
@@ -6269,22 +6049,22 @@ a.pill{text-decoration:none;color:var(--ink)}
       g3.doors.right.rotation.y=-ang;
     }
     if(g3.spin){g3.spin.rotation.y+=dt*0.5;g3.spin.rotation.x+=dt*0.22;}
-    /* Room 1 equalizer + LED rings: a gentle pulse on the 112 BPM
-       tropical groove (ABSTRACT_BPM, the same tempo the
-       music scheduler plays) while that room's sound is on, a
-       quiet idle glow otherwise — never a strobe */
+    /* Room 1 equalizer + LED rings: a slow breathing glow on the
+       worship chord cycle (WORSHIP_CHORD_DUR, the same slow pace
+       the music scheduler plays) while that room's sound is on, a
+       quiet idle glow otherwise — never a beat pulse or strobe */
     if(g3.eq){
       var eqOn=(typeof music!=='undefined'&&music.playing&&!music.muted&&music.room===1);
       var eqT=ts/1000;
-      var beat=eqOn?Math.pow(Math.max(0,Math.sin(eqT*Math.PI*2*ABSTRACT_BPM/60)),3):0;
+      var breath=eqOn?0.5-0.5*Math.cos(eqT*Math.PI*2/WORSHIP_CHORD_DUR):0;
       g3.eq.bars.forEach(function(b){
-        var level=0.22+0.3*Math.abs(Math.sin(eqT*2.1+b.phase))*Math.abs(Math.sin(eqT*0.9+b.phase*1.7));
-        if(eqOn)level=0.3+0.62*Math.abs(Math.sin(eqT*3.2+b.phase))*(0.45+0.55*beat);
+        var level=0.22+0.24*Math.abs(Math.sin(eqT*0.55+b.phase))*Math.abs(Math.sin(eqT*0.32+b.phase*1.7));
+        if(eqOn)level=0.30+0.38*Math.abs(Math.sin(eqT*0.75+b.phase))*(0.45+0.55*breath);
         b.mesh.scale.y=Math.min(1,level);
-        b.mat.emissiveIntensity=eqOn?0.75+0.85*beat:0.55;
+        b.mat.emissiveIntensity=eqOn?0.65+0.45*breath:0.55;
       });
       g3.eq.leds.forEach(function(l){
-        l.mat.emissiveIntensity=l.base*(eqOn?0.85+0.55*beat:0.8);
+        l.mat.emissiveIntensity=l.base*(eqOn?0.82+0.30*breath:0.8);
       });
     }
     g3.paintings.forEach(function(p){
