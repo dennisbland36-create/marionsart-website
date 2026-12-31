@@ -795,56 +795,63 @@ a.pill{text-decoration:none;color:var(--ink)}
 .music-btn:hover{background:#1c1808}
 .music-btn[aria-pressed="false"]{color:var(--muted);border-color:#5e3f00}
 .tour-top{flex-wrap:wrap}
-.gx3d.guided-on .gx3d-stage{height:calc(100dvh - 392px);min-height:320px}
+.gx3d.guided-on .gx3d-stage{height:calc(100dvh - 300px);min-height:300px}
+/* CLOSE-UP LAYOUT — visitors said the paintings were hard to see, so during
+   the Guided Walk the stage takes most of the screen and the plaque below
+   it compacts to a title bar + controls. The painting itself fills ~90% of
+   the stage's limiting dimension at every stop (see guidedStandPose). */
+.tour-overlay.guided-active .tour-stage{padding-top:10px;padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.tour-overlay.guided-active .tour-sign,.tour-overlay.guided-active .tour-count{display:none}
+.tour-overlay.guided-active .tour-top{justify-content:center}
+.tour-overlay.guided-active .tour-progress{margin:7px 0 3px}
 .tour-overlay.guided-active .gx-map{display:none} /* during the Guided Walk the plaque owns navigation: Next Painting / Skip to Next Room */
 .gx3d.guided-on .gx3d-hud,.gx3d.guided-on .gx3d-sub{display:none}
 .gx3d.guided-on .gx3d-roomlabel{display:none}
 .gx3d-hud .gx3d-guided-start{background:linear-gradient(135deg,#8a5a00,#e9b923 55%,#c9970d);color:#1a1200;border:0;flex:1 1 210px;max-width:360px;box-shadow:0 10px 24px rgba(184,134,11,.35)}
-.guided-panel{margin-top:12px;background:#0a0a0a;border:1px solid #8a5f00;border-radius:18px;padding:14px 18px 16px;text-align:center;box-shadow:0 0 0 1px #8a5f00,0 18px 36px rgba(0,0,0,.55)}
+.guided-panel{margin-top:8px;background:#0a0a0a;border:1px solid #8a5f00;border-radius:18px;padding:10px 16px 12px;text-align:left;box-shadow:0 0 0 1px #8a5f00,0 18px 36px rgba(0,0,0,.55);display:grid;grid-template-columns:minmax(250px,.85fr) 1.15fr;column-gap:20px;align-items:center}
 .guided-panel[hidden]{display:none}
 .guided-count{color:var(--gold-2);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}
-.guided-title{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(2rem,5.4vw,2.9rem);line-height:1.12;color:var(--gold-head);margin:2px 0 0;text-shadow:0 0 24px rgba(233,185,35,.25)}
-.guided-verse{font-family:"Playfair Display",serif;font-style:italic;color:var(--ink-2);font-size:1.02rem;margin:4px auto 0;max-width:720px}
-.guided-verse .guided-ref{display:block;font-family:"Jost",sans-serif;font-style:normal;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);font-weight:700;margin-top:3px}
-.guided-desc{color:var(--muted);margin:6px auto 0;max-width:720px;font-size:.95rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.guided-state{color:var(--gold-2);font-size:.86rem;font-weight:600;margin-top:7px;min-height:1.25em}
-.guided-controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:11px}
-.guided-controls button{padding:12px 18px;border-radius:999px;font-weight:700;font-size:.96rem;cursor:pointer;border:1.5px solid var(--gold);background:#050505;color:var(--gold-3)}
+.guided-title{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(1.8rem,4vw,2.35rem);line-height:1.08;color:var(--gold-head);margin:1px 0 0;text-shadow:0 0 24px rgba(233,185,35,.25)}
+.guided-verse{font-family:"Playfair Display",serif;font-style:italic;color:var(--ink-2);font-size:.95rem;margin:2px 0 0}
+.guided-verse .guided-ref{display:inline;margin-left:8px;font-family:"Jost",sans-serif;font-style:normal;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+.guided-desc{color:var(--muted);margin:3px 0 0;font-size:.88rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.guided-state{color:var(--gold-2);font-size:.84rem;font-weight:600;margin-top:4px;min-height:1.2em}
+.guided-controls{grid-column:2;grid-row:1/span 5;display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:0}
+.guided-controls #guidedNext{order:1;grid-column:span 2}
+.guided-controls #guidedPause{order:2;grid-column:span 2}
+.guided-controls #guidedSkip{order:3;grid-column:span 2}
+.guided-controls #guidedAction{order:4;grid-column:span 2}
+.guided-controls #guidedLiving{order:5;grid-column:span 2}
+.guided-controls #guidedPrev{order:6}
+.guided-controls #guidedExit{order:7}
+.guided-controls button{padding:10px 8px;border-radius:999px;font-weight:700;font-size:.9rem;line-height:1.15;cursor:pointer;border:1.5px solid var(--gold);background:#050505;color:var(--gold-3)}
 .guided-controls button:hover{background:#1c1808}
 .guided-controls button:disabled{opacity:.38;cursor:default}
 .guided-controls .guided-next{background:linear-gradient(135deg,#8a5a00,#e9b923 55%,#c9970d);color:#1a1200;border:0}
-.guided-controls a{padding:12px 18px;border-radius:999px;font-weight:700;font-size:.96rem;text-decoration:none;text-align:center;background:linear-gradient(135deg,#8a5a00,#e9b923 55%,#c9970d);color:#1a1200;box-shadow:0 8px 20px rgba(184,134,11,.3)}
+.guided-controls a{display:flex;align-items:center;justify-content:center;padding:10px 8px;border-radius:999px;font-weight:700;font-size:.9rem;line-height:1.15;text-decoration:none;text-align:center;background:linear-gradient(135deg,#8a5a00,#e9b923 55%,#c9970d);color:#1a1200;box-shadow:0 8px 20px rgba(184,134,11,.3)}
 @media(max-width:560px){
   .gx3d-stage{height:calc(100dvh - 348px);min-height:350px}
-  .gx3d.guided-on .gx3d-stage{height:calc(100dvh - 470px);min-height:240px}
+  .gx3d.guided-on .gx3d-stage{height:calc(100dvh - 330px);min-height:300px}
   .gx3d-hud{gap:8px}
   .gx3d-hud button{padding:13px 13px;font-size:.9rem}
   .gx3d-hud .gx3d-walk{flex:1 1 128px}
   .gx3d-hint{font-size:.8rem;padding:7px 12px}
   .gx3d-roomlabel{font-size:1.2rem}
-  .guided-panel{padding:9px 10px 11px;margin-top:9px}
-  .guided-count{font-size:.72rem}
-  .guided-title{font-size:1.62rem;line-height:1.05}
-  .guided-verse{font-size:.92rem;margin-top:2px}
-  .guided-verse .guided-ref{display:inline;margin:0 0 0 8px;font-size:.68rem}
-  .guided-desc{font-size:.86rem;margin-top:3px;-webkit-line-clamp:1}
-  .guided-controls{gap:6px;margin-top:8px}
-  .guided-controls button{padding:9px 6px;font-size:.82rem;flex:1 1 29%}
-  .guided-controls .guided-next{flex:1 1 34%}
-  .guided-controls a{padding:9px 6px;font-size:.82rem;flex:1 1 46%}
-  .guided-state{margin-top:3px;font-size:.82rem}
+  .guided-panel{grid-template-columns:1fr;padding:8px 10px 10px;margin-top:7px;text-align:center}
+  .guided-count{font-size:.68rem;letter-spacing:.04em;line-height:1.35}
+  .guided-title{font-size:1.5rem;line-height:1.05}
+  .guided-verse{font-size:.88rem;margin-top:1px}
+  .guided-verse .guided-ref{display:inline;margin:0 0 0 8px;font-size:.66rem}
+  .guided-desc{display:none} /* the full description is one tap away in the living-space view; the close-up gets the room */
+  .guided-controls{grid-column:1;grid-row:auto;gap:6px;margin-top:7px}
+  .guided-controls button{min-height:44px;padding:6px 4px;font-size:.79rem}
+  .guided-controls a{min-height:44px;padding:6px 4px;font-size:.79rem}
+  .guided-state{margin-top:2px;font-size:.79rem;line-height:1.35}
   /* guided header compacts to one row so Next / Skip stay on screen */
   .tour-overlay.guided-active .tour-sign{display:none}
   .tour-overlay.guided-active .tour-top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;width:100%}
-  .tour-overlay.guided-active .music-btn,.tour-overlay.guided-active .tour-close{padding:9px 6px;font-size:.78rem;white-space:normal;line-height:1.15;text-align:center}
-  /* Next / Pause / Skip first — the walk controls stay on screen */
-  .guided-controls #guidedNext{order:1}
-  .guided-controls #guidedPause{order:2}
-  .guided-controls #guidedSkip{order:3}
-  .guided-controls #guidedAction{order:4}
-  .guided-controls #guidedLiving{order:5;flex:1 1 46%}
-  .guided-controls #guidedPrev{order:6;flex:1 1 46%}
-  .guided-controls #guidedExit{order:7;flex:1 1 46%}
+  .tour-overlay.guided-active .music-btn,.tour-overlay.guided-active .tour-close{min-height:44px;padding:7px 6px;font-size:.78rem;white-space:normal;line-height:1.1;text-align:center}
+  /* Next / Pause / Skip first row — the walk controls stay on screen (order set with the panel grid above) */
   .music-btn{padding:10px 13px;font-size:.9rem}
 }
 /* SEE IT IN A LIVING SPACE — painting hung above a sofa in a room
@@ -928,7 +935,7 @@ a.pill{text-decoration:none;color:var(--ink)}
 .hero-stage .tour-overlay{position:absolute;inset:0;z-index:50;border-radius:inherit}
 .hero-stage .tour-stage{min-height:100%}
 .hero-stage .gx3d-stage{height:calc(88dvh - 368px);min-height:300px}
-.hero-stage .gx3d.guided-on .gx3d-stage{height:calc(88dvh - 458px);min-height:240px}
+.hero-stage .gx3d.guided-on .gx3d-stage{height:calc(88dvh - 292px);min-height:300px}
 .hero-stage .living-overlay{z-index:70}
 /* EXPANDED VIEW — "Expand Gallery" grows the box to fill the visible
    screen IN THE PAGE ONLY (position:fixed). The browser's native
@@ -947,7 +954,7 @@ a.pill{text-decoration:none;color:var(--ink)}
 .hero-stage.gallery-expanded .living-stage{padding-top:calc(78px + env(safe-area-inset-top,0px))}
 .hero-stage-btn,.music-btn{touch-action:manipulation}
 .hero-stage.gallery-expanded .gx3d-stage{height:calc(100dvh - 376px);min-height:400px}
-.hero-stage.gallery-expanded .gx3d.guided-on .gx3d-stage{height:calc(100dvh - 456px);min-height:320px}
+.hero-stage.gallery-expanded .gx3d.guided-on .gx3d-stage{height:calc(100dvh - 372px);min-height:320px}
 @media(max-width:640px){
   .hero-stage{height:clamp(500px,66dvh,560px)}
   .hero-stage.gallery-open{height:92dvh}
@@ -955,9 +962,9 @@ a.pill{text-decoration:none;color:var(--ink)}
   .hero-door-scene{width:min(420px,92%)}
   .hero-door-scene .gx-doors{height:clamp(210px,32dvh,290px)}
   .hero-stage .gx3d-stage{height:calc(92dvh - 356px);min-height:290px}
-  .hero-stage .gx3d.guided-on .gx3d-stage{height:calc(92dvh - 476px);min-height:228px}
+  .hero-stage .gx3d.guided-on .gx3d-stage{height:calc(92dvh - 320px);min-height:300px}
   .hero-stage.gallery-expanded .gx3d-stage{height:calc(100dvh - 412px);min-height:320px}
-  .hero-stage.gallery-expanded .gx3d.guided-on .gx3d-stage{height:calc(100dvh - 534px);min-height:228px}
+  .hero-stage.gallery-expanded .gx3d.guided-on .gx3d-stage{height:calc(100dvh - 412px);min-height:260px}
   .expand-exit{min-height:56px;padding:14px 18px;font-size:1rem}
   .hero-stage-btn{padding:10px 14px;font-size:.9rem}
   .hero-walk-row{margin-bottom:46px}
@@ -1969,7 +1976,7 @@ a.pill{text-decoration:none;color:var(--ink)}
   <div class="tour-stage" id="tourStage">
     <div class="tour-top">
       <span class="tour-sign" id="tourSign">Marion's Art Gallery</span>
-      <button class="music-btn" type="button" id="musicToggle" aria-pressed="true" aria-label="Nature sounds — birds chirping and waterfall — tap to mute">♪ Nature Sounds: On</button>
+      <button class="music-btn" type="button" id="musicToggle" aria-pressed="true" aria-label="Nature sounds — birds chirping and waterfall — tap to mute">♪ Sounds: On</button>
       <button class="music-btn" type="button" id="tourExpand" aria-pressed="false">⛶ Expand Gallery</button>
       <button class="tour-close" type="button" id="tourClose">✕ Exit Gallery</button>
     </div>
@@ -2180,13 +2187,13 @@ a.pill{text-decoration:none;color:var(--ink)}
         <p class="guided-desc" id="guidedDesc"></p>
         <div class="guided-state" id="guidedState"></div>
         <div class="guided-controls">
-          <button type="button" id="guidedPrev">← Previous Painting</button>
+          <button type="button" id="guidedPrev" aria-label="Previous painting">← Previous</button>
           <button type="button" id="guidedPause" aria-pressed="false">⏸ Pause</button>
           <button type="button" id="guidedNext" class="guided-next">Next Painting →</button>
           <a id="guidedAction" href="mailto:marion@marionsart.com">Own a Canvas Reproduction</a>
           <button type="button" id="guidedLiving">See It in a Living Space</button>
-          <button type="button" id="guidedSkip">Skip to Next Room ⏭</button>
-          <button type="button" id="guidedExit">Exit Guided Walk</button>
+          <button type="button" id="guidedSkip" aria-label="Skip to the next room">Skip Room ⏭</button>
+          <button type="button" id="guidedExit" aria-label="Exit the Guided Walk">Exit Walk</button>
         </div>
       </div>
       <div class="gx3d-hud">
@@ -2838,7 +2845,7 @@ a.pill{text-decoration:none;color:var(--ink)}
   }
   function musicUpdateBtn(){
     var b=document.getElementById('musicToggle');if(!b)return;
-    b.textContent=music.muted?'♪ Nature Sounds: Off':'♪ Nature Sounds: On';
+    b.textContent=music.muted?'♪ Sounds: Off':'♪ Sounds: On';
     b.setAttribute('aria-pressed',music.muted?'false':'true');
     b.setAttribute('aria-label',music.muted
       ?'Nature sounds are off — tap to hear birds chirping and the waterfall'
@@ -4698,7 +4705,19 @@ a.pill{text-decoration:none;color:var(--ink)}
     g3.renderer.setPixelRatio(g3.lowPower?1:Math.min(window.devicePixelRatio||1,1.6));
     g3.renderer.setSize(w,h);
     g3.camera.aspect=w/h;
-    g3.camera.fov=(w/h<1)?74:60;
+    if(g3.guided&&g3.guided.phase==='dwell'&&g3.paintings.length){
+      // standing in the close-up: re-solve this stop for the new stage
+      // shape (Expand Gallery / rotation) so the painting still fills
+      // the view whole, and give it a fresh full 3 seconds there
+      g3.camera.fov=guidedStandPose(g3.guided.idx).fov;
+      if(Math.abs((g3.guided.dwellAspect||0)-w/h)>0.04){
+        g3.guided.dwellAspect=w/h;g3.guided.elapsed=0;
+        if(g3.camPos)g3.guided.dwellFrom=g3.camPos.clone();
+        if(g3.camLook)g3.guided.dwellLookFrom=g3.camLook.clone();
+      }
+    }else if(!g3.guided){
+      g3.camera.fov=(w/h<1)?74:60;
+    } // mid-walk the FOV is easing toward the next stop's; leave it be
     g3.camera.updateProjectionMatrix();
   }
   window.addEventListener('resize',function(){if(g3.running)resize3D();});
@@ -4727,14 +4746,19 @@ a.pill{text-decoration:none;color:var(--ink)}
      quick look around the walls; then, painting by painting,
      it steps back from the last one, turns, walks across the room
      around the benches, and steps in to stand close and centered
-     before the next — the whole painting and its gold frame large
-     in view with an even margin, never cropped — and pauses there
-     for a good look before walking on. No zooming: the visitor's
-     body moves through the room. Dragging, Walk Forward, the room
+     before the next — the whole painting and its gold frame filling
+     ~90% of the stage's limiting dimension, centered, never cropped
+     — and stands there for a full 3-second close-up (after a short
+     settle that does not count) before walking on. The visitor's
+     body moves through the room; the FOV only eases a few degrees
+     on the stops that need it (the 10m-wide rose series on a
+     portrait phone, paintings whose bench blocks the ideal spot). Dragging, Walk Forward, the room
      map or tapping a painting interrupts it gracefully and hands
      the walk back to the visitor.
      ================================================================ */
-  var GUIDED_DWELL=5.2; // seconds standing before each painting, taking a good look
+  var GUIDED_SETTLE=0.35;      // final step-in / gaze settle on arrival (approach, not counted)
+  var GUIDED_CLOSEUP_HOLD=3.0; // full seconds standing at the closest point, painting filling the view
+  var GUIDED_TARGET_NDC=0.90;  // gold frame spans 90% of the stage's limiting dimension, whole, never cropped
   var GUIDED_EYE=1.7;   // walking eye height — the camera stands and walks, it does not fly
   /* THE ITINERARY — every painting in every room, visited one at a
      time, in this exact order (34 stops). Room 1 Abstract: the rose
@@ -4804,23 +4828,23 @@ a.pill{text-decoration:none;color:var(--ink)}
     return Object.assign(base,{title:src.title||'Marion H. — title coming soon',
                                verse:'',ref:'',desc:src.desc});
   }
-  /* Standing height before a painting: mostly eye level, rising or
-     dipping partway toward a high or low hanging (the Fruits wall is
-     three rows) so the gaze stays comfortable — never floating up to
-     the top row or sinking to the floor for the bottom one. */
+  /* Standing height before a painting: eye level rises or dips most of
+     the way toward the painting's center (the Fruits wall is three
+     rows), so the close-up is centered on the painting itself. */
   function guidedEyeY(meta){
-    return Math.max(1.35,Math.min(2.82,GUIDED_EYE+(meta.center.y-GUIDED_EYE)*0.74));
+    return Math.max(1.08,Math.min(3.18,GUIDED_EYE+(meta.center.y-GUIDED_EYE)*0.88));
   }
   function guidedWallRight(meta){
     return new THREE.Vector3(meta.normal.z,0,-meta.normal.x);
   }
-  /* How close to stand: the nearest distance at which the whole gold
-     frame still fits inside this screen with a margin on every side,
-     solved against the real frustum (so wide paintings step back
-     farther on a narrow phone screen and never crop), and never so
-     close that looking up or down at the painting gets steep. */
-  function guidedMaxNdc(meta,d,eyeY){
-    var tan=Math.tan(g3.camera.fov*Math.PI/360),asp=g3.camera.aspect||1;
+  function guidedBaseFov(){
+    return (g3.camera.aspect||1)<1?74:60;
+  }
+  /* Projected size of the whole gold frame at stand distance d: the
+     largest |NDC| of its four corners (1.0 = touching the stage edge),
+     solved against the real frustum for this stage shape and FOV. */
+  function guidedMaxNdc(meta,d,eyeY,fov){
+    var tan=Math.tan(fov*Math.PI/360),asp=g3.camera.aspect||1;
     var right=guidedWallRight(meta);
     var cam=meta.center.clone().add(meta.normal.clone().multiplyScalar(d));
     cam.y=eyeY;
@@ -4838,49 +4862,71 @@ a.pill{text-decoration:none;color:var(--ink)}
     });});
     return m;
   }
-  function guidedStandDist(meta,eyeY){
-    var lo=0.8,hi=meta.wholeSeries?11:7.5; // the whole rose series needs room to stand back
-    if(guidedMaxNdc(meta,hi,eyeY)<=0.90){
-      for(var i=0;i<28;i++){
-        var mid=(lo+hi)/2;
-        if(guidedMaxNdc(meta,mid,eyeY)<=0.90)hi=mid;else lo=mid;
-      }
+  /* The closest stand distance at which the whole frame spans exactly
+     GUIDED_TARGET_NDC of the limiting dimension — a true close-up,
+     complete with an even margin, on phone and desktop alike. */
+  function guidedDistFor(meta,eyeY,fov){
+    var lo=0.45,hi=13;
+    for(var i=0;i<36;i++){
+      var mid=(lo+hi)/2;
+      if(guidedMaxNdc(meta,mid,eyeY,fov)<=GUIDED_TARGET_NDC)hi=mid;else lo=mid;
     }
-    var pitchDist=Math.abs(meta.center.y-eyeY)/Math.tan(31*Math.PI/180);
-    return Math.max(0.98,Math.min(meta.wholeSeries?9.8:6.2,Math.max(hi,pitchDist)));
+    return hi;
+  }
+  /* The FOV at which the frame spans the target from distance d
+     (widening lets the camera stand closer; narrowing lets it stand
+     farther back with the painting just as large). */
+  function guidedFovForDist(meta,eyeY,d){
+    if(guidedMaxNdc(meta,d,eyeY,42)<=GUIDED_TARGET_NDC)return 42;
+    if(guidedMaxNdc(meta,d,eyeY,90)>GUIDED_TARGET_NDC)return 90;
+    var lo=42,hi=90;
+    for(var i=0;i<30;i++){
+      var mid=(lo+hi)/2;
+      if(guidedMaxNdc(meta,d,eyeY,mid)<=GUIDED_TARGET_NDC)hi=mid;else lo=mid;
+    }
+    return hi;
   }
   function guidedStandPose(idx){
     var meta=g3.paintings[idx].userData;
     var eyeY=guidedEyeY(meta);
-    var d=guidedStandDist(meta,eyeY);
+    var fov=guidedBaseFov();
+    var d=guidedDistFor(meta,eyeY,fov);
+    /* The whole rose series is 10m wide: on a portrait phone the base
+       FOV would push the stand point through the back wall, so widen
+       the FOV for this stop and stand 8.6m back, series whole. */
+    if(d>8.6){fov=guidedFovForDist(meta,eyeY,8.6);d=guidedDistFor(meta,eyeY,fov);}
+    if(d<0.68){fov=guidedFovForDist(meta,eyeY,0.68);d=0.68;}
     var pos=meta.center.clone().add(meta.normal.clone().multiplyScalar(d));
     pos.y=eyeY;
-    /* A tall painting's viewing distance can land right where a bench
-       sits. Rather than stand in the bench, step in behind it, closer
-       to the wall, eye level with the painting's center — but only
-       while the whole gold frame still fits with a margin. If stepping
-       in would crowd the frame against the screen edge, stand just
-       behind the bench instead, centered, frame whole with room to
-       spare and the bench in the foreground. */
+    /* A bench can sit exactly where the close-up stand point falls
+       (rose center panel, the waterfall). Step in behind the bench,
+       between bench and wall, widening the FOV just enough that the
+       whole frame still fills the view from there; if even that
+       cannot fit, stand just in front of the bench with the FOV
+       narrowed so the painting is the same large close-up. Either
+       way the camera never stands in the furniture and the painting
+       is never small or cropped. */
     for(var i=0;i<GUIDED_OBSTACLES.length;i++){
       var o=GUIDED_OBSTACLES[i];
-      if(!guidedPointInRect(pos,guidedRect(o,0.08)))continue;
-      var t=0,dBack=0;
-      if(meta.normal.z>0.5){t=pos.z-(o.z1-0.12);dBack=(o.z2+0.14)-meta.center.z;}
-      else if(meta.normal.z<-0.5){t=(o.z2+0.12)-pos.z;dBack=meta.center.z-(o.z1-0.14);}
-      else if(meta.normal.x>0.5){t=pos.x-(o.x1-0.12);dBack=(o.x2+0.14)-meta.center.x;}
-      else if(meta.normal.x<-0.5){t=(o.x2+0.12)-pos.x;dBack=meta.center.x-(o.x1-0.14);}
-      var d2=d-t,eye2=Math.max(1.35,Math.min(2.82,meta.center.y));
-      if(d2>=0.98&&guidedMaxNdc(meta,d2,eye2)<=0.90){
-        d=d2;eyeY=eye2;
-      }else if(dBack>d&&dBack<=6.2){
-        d=dBack;
+      if(!guidedPointInRect(pos,guidedRect(o,0.12)))continue;
+      var ds=[];
+      [[o.x1,o.z1],[o.x1,o.z2],[o.x2,o.z1],[o.x2,o.z2]].forEach(function(c){
+        ds.push((c[0]-meta.center.x)*meta.normal.x+(c[1]-meta.center.z)*meta.normal.z);
+      });
+      var behind=Math.min.apply(null,ds)-0.16; // wall side of the bench
+      var front=Math.max.apply(null,ds)+0.16;  // room side of the bench
+      if(behind>=0.68&&guidedFovForDist(meta,eyeY,behind)<=88.5){
+        d=behind;
+      }else{
+        d=front;
       }
+      fov=guidedFovForDist(meta,eyeY,d);
       pos=meta.center.clone().add(meta.normal.clone().multiplyScalar(d));
       pos.y=eyeY;
       break;
     }
-    return{pos:pos,dist:d,meta:meta};
+    return{pos:pos,dist:d,meta:meta,fov:fov,
+           ndc:guidedMaxNdc(meta,d,eyeY,fov)};
   }
   /* Furniture the walk steps around, never through: the three benches,
      the pedestal sculpture and the plant, each with a little clearance. */
@@ -5090,7 +5136,7 @@ a.pill{text-decoration:none;color:var(--ink)}
     var info=guidedInfo(idx),total=GUIDED_ITINERARY.length;
     var stopWord=info.kind==='roseSeries'?'Stop':'Painting';
     document.getElementById('guidedCount').textContent=
-      info.room+' — '+stopWord+' '+info.roomPos+' of '+info.roomTotal+' in this room · '+info.sub;
+      info.room+' — '+stopWord+' '+info.roomPos+' of '+info.roomTotal+' · '+info.sub;
     document.getElementById('guidedTitle').textContent=info.title;
     var verse=document.getElementById('guidedVerse');
     verse.textContent=info.verse;
@@ -5103,7 +5149,7 @@ a.pill{text-decoration:none;color:var(--ink)}
     document.getElementById('guidedState').textContent=stateText||'';
     document.getElementById('tourSign').textContent=info.room;
     document.getElementById('tourCount').textContent=
-      stopWord+' '+info.roomPos+' of '+info.roomTotal+' in this room · '+info.room;
+      stopWord+' '+info.roomPos+' of '+info.roomTotal+' · '+info.room;
     document.getElementById('gx3dRoomLabel').textContent=info.room;
     document.getElementById('tourProgressBar').style.width=((idx+1)/total*100)+'%';
     var roomKey=guidedRoomOf(idx)===1?'abstract':(guidedRoomOf(idx)===2?'wall':'nature');
@@ -5134,7 +5180,7 @@ a.pill{text-decoration:none;color:var(--ink)}
     var headingToPainting=gd.legs&&gd.legIdx<gd.legs.length-1;
     document.getElementById('guidedNext').textContent=
       gd.finished?'↺ Walk the Gallery Again':
-      (headingToPainting?'Walk Straight to This Painting →':
+      (headingToPainting?'Go to Painting →':
       (gd.idx>=GUIDED_ITINERARY.length-1?'Finish the Walk →':
        (gd.idx===0?'Walk Up to Panel 1 →':'Next Painting →')));
     var pause=document.getElementById('guidedPause');
@@ -5239,22 +5285,26 @@ a.pill{text-decoration:none;color:var(--ink)}
            dur:Math.max(opts.minDur||2.1,Math.min(opts.maxDur||12.5,len/speed)),
            targetCenter:opts.targetCenter||null,
            standPos:opts.standPos||points[points.length-1].clone(),
-           prevCenter:opts.prevCenter||null};
+           prevCenter:opts.prevCenter||null,
+           fovFrom:(opts.fovFrom!==undefined?opts.fovFrom:g3.camera.fov),
+           fovTo:(opts.fovTo!==undefined?opts.fovTo:g3.camera.fov)};
   }
   function guidedRevealPlaque(idx,room){
     guidedPlaque(idx,'A quick look around the room — then we walk up to each painting, one at a time.');
     var info=guidedInfo(idx);
     document.getElementById('guidedCount').textContent=
-      info.room+' — then '+(info.kind==='roseSeries'?'the rose series, all five panels together':'Painting '+info.roomPos+' of '+info.roomTotal+' in this room');
+      info.room+' — then '+(info.kind==='roseSeries'?'the rose series, all five panels together':'Painting '+info.roomPos+' of '+info.roomTotal);
     document.getElementById('guidedTitle').textContent=GUIDED_REVEALS[room].name;
     document.getElementById('guidedVerse').style.display='none';
     document.getElementById('guidedDesc').textContent=
-      'Now we walk up close to every painting in this room, one at a time — '+info.roomTotal+' stops, each painting whole in its gold frame.';
+      'Now we walk up close to every painting in this room, one at a time — '+info.roomTotal+' stops, each one a 3-second close-up, whole in its gold frame.';
   }
   function guidedStartLeg(){
     var gd=g3.guided;if(!gd)return;
     var leg=gd.legs[gd.legIdx];
     gd.phase=leg.type;gd.elapsed=0;gd.dur=leg.dur;
+    if(leg.fovFrom===undefined)leg.fovFrom=g3.camera.fov;
+    if(leg.fovTo===undefined)leg.fovTo=leg.fovFrom;
     if(leg.type==='reveal')guidedRevealPlaque(gd.idx,leg.room);
     else if(gd.legIdx>0&&gd.legs[gd.legIdx-1].type==='reveal')
       guidedPlaque(gd.idx,'Now we walk up close to each painting…');
@@ -5291,16 +5341,17 @@ a.pill{text-decoration:none;color:var(--ink)}
         points.push(vantage);
       }
       legs.push(guidedWalkLeg(points,{
-        speed:1.9,minDur:2.2,maxDur:9,
+        speed:1.9,minDur:2.2,maxDur:9,fovTo:guidedBaseFov(),
         targetCenter:v3(rv.looks[0]),standPos:vantage,prevCenter:prevCenter}));
       legs.push({type:'reveal',room:toRoom,dur:GUIDED_REVEALS[toRoom].dur,
-                 from:vantage,to:drift,looks:rv.looks.map(v3)});
+                 from:vantage,to:drift,looks:rv.looks.map(v3),
+                 fovFrom:guidedBaseFov(),fovTo:guidedBaseFov()});
       var ap=guidedApproachPoint(idx,drift);
       var pts2=[drift.clone()];
       guidedRoute(drift,ap.pos).forEach(function(p){pts2.push(p);});
       pts2.push(ap.pos);pts2.push(stand.pos);
       legs.push(guidedWalkLeg(pts2,{
-        speed:1.5,minDur:1.8,
+        speed:1.5,minDur:1.8,fovFrom:guidedBaseFov(),fovTo:stand.fov,
         targetCenter:meta.center.clone(),standPos:stand.pos}));
       return legs;
     }
@@ -5323,6 +5374,7 @@ a.pill{text-decoration:none;color:var(--ink)}
     points.push(ap2.pos);points.push(stand.pos);
     legs.push(guidedWalkLeg(points,{
       speed:(fromRoom!==toRoom?1.7:1.42),minDur:1.9,maxDur:11,
+      fovTo:stand.fov,
       targetCenter:meta.center.clone(),standPos:stand.pos,
       prevCenter:prevCenter}));
     return legs;
@@ -5391,6 +5443,11 @@ a.pill{text-decoration:none;color:var(--ink)}
     if(gd.phase==='walk'||gd.phase==='reveal'){
       var leg=gd.legs[gd.legIdx];
       var k=Math.min(1,gd.elapsed/gd.dur);
+      // ease the FOV toward this leg's stop while walking, so the
+      // close-up framing is already set on arrival (only a few stops
+      // differ from the base FOV: the wide rose series, bench stops)
+      g3.camera.fov=leg.fovFrom+(leg.fovTo-leg.fovFrom)*guidedEase(k);
+      g3.camera.updateProjectionMatrix();
       if(leg.type==='reveal'){
         // stand inside the doorway, drifting slowly forward while the
         // gaze turns wall to wall, resting a beat on each wall
@@ -5433,7 +5490,8 @@ a.pill{text-decoration:none;color:var(--ink)}
           gd.phase='dwell';gd.elapsed=0;
           gd.dwellFrom=g3.camPos.clone();
           gd.dwellLookFrom=g3.camLook.clone();
-          guidedPlaque(gd.idx,gd.idx===0?'Standing back before the whole series — all five panels together. Then we walk up to each panel.':'Standing before this painting — take a good look. Then we walk to the next one.');
+          gd.dwellAspect=g3.camera.aspect;
+          guidedPlaque(gd.idx,gd.idx===0?'Close-up for 3 seconds — the whole rose series, all five panels together. Then we walk up to each panel.':'Close-up for 3 seconds — take a good look. Then we walk to the next painting.');
         }
       }
     }else if(gd.phase==='finish'){ // step back to take in the whole room
@@ -5441,23 +5499,30 @@ a.pill{text-decoration:none;color:var(--ink)}
       var fe=guidedEase(fk);
       g3.camPos=gd.finishFrom.clone().lerp(new THREE.Vector3(8,1.95,-39.4),fe);
       g3.camLook=gd.finishLookFrom.clone().lerp(new THREE.Vector3(8,2.15,-48),fe);
+      g3.camera.fov+=(guidedBaseFov()-g3.camera.fov)*Math.min(1,dt*2.2);
+      g3.camera.updateProjectionMatrix();
       moving=gd.paused?0:0.9*Math.sin(Math.PI*fk);
     }else{ // dwell: standing still before the painting, whole and
             // centered in its gold frame, with only the faintest
             // natural sway — no zooming, just looking
       var meta=g3.paintings[gd.idx].userData;
       var stand=guidedStandPose(gd.idx);
+      g3.camera.fov=stand.fov;g3.camera.updateProjectionMatrix();
       var swayT=performance.now()/1000;
       var right=guidedWallRight(meta);
       var pos2=stand.pos.clone()
-        .add(right.multiplyScalar(Math.sin(swayT*0.42)*0.012));
-      pos2.y+=Math.sin(swayT*0.57)*0.008;
-      var settle=guidedSmooth(0,0.7,gd.elapsed);
+        .add(right.multiplyScalar(Math.sin(swayT*0.42)*0.006));
+      pos2.y+=Math.sin(swayT*0.57)*0.004;
+      // a short settle as the last step lands, then a full 3 seconds
+      // standing at the closest point with the painting filling the
+      // view — the approach and settle do not count toward the 3
+      var settle=guidedSmooth(0,GUIDED_SETTLE,gd.elapsed);
       g3.camPos=(gd.dwellFrom||pos2).clone().lerp(pos2,settle);
       g3.camLook=(gd.dwellLookFrom||meta.center).clone()
         .lerp(meta.center,settle);
       moving=0;
-      if(!gd.paused&&!gd.finished&&gd.elapsed>=GUIDED_DWELL)guidedStep(1);
+      if(!gd.paused&&!gd.finished&&
+         gd.elapsed>=GUIDED_SETTLE+GUIDED_CLOSEUP_HOLD)guidedStep(1);
     }
     g3.t=nearestPathU(g3.camPos);
     return moving;
@@ -5672,7 +5737,7 @@ a.pill{text-decoration:none;color:var(--ink)}
       g3.guided.paused=!g3.guided.paused;
       document.getElementById('guidedState').textContent=g3.guided.paused?
         'Paused — take all the time you like with this painting.':
-        (g3.guided.phase==='dwell'?'Standing before this painting — take a good look. Then we walk to the next one.':
+        (g3.guided.phase==='dwell'?'Close-up for 3 seconds — take a good look. Then we walk to the next painting.':
          g3.guided.phase==='reveal'?'A quick look around the room — then we walk up to each painting, one at a time.':
          'Walking up close…');
       guidedButtons();
